@@ -28,13 +28,15 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
       setLoading(true);
       const classCode = currentUserProfile?.classCode || 'DKA-5A';
       try {
-        const usersRef = collection(db, 'users');
-        const q = query(usersRef, where('classCode', '==', classCode));
-        const snap = await getDocs(q);
         const list: UserProfile[] = [];
-        snap.forEach((doc) => {
-          list.push(doc.data() as UserProfile);
-        });
+        // Bireysel kodda ('DKA-5A') başkalarının kaydı okunmaz.
+        if (currentUserProfile && classCode !== 'DKA-5A') {
+          const q = query(collection(db, 'leaderboard'), where('classCode', '==', classCode));
+          const snap = await getDocs(q);
+          snap.forEach((doc) => {
+            list.push(doc.data() as UserProfile);
+          });
+        }
 
         // If list is empty or current user is the only one, add realistic sample classmates for rich classroom experience
         if (list.length <= 1) {

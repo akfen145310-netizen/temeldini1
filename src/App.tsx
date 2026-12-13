@@ -104,6 +104,32 @@ export default function App() {
     localStorage.setItem(depoAnahtari('activities'), JSON.stringify(activities));
   }, [activities]);
 
+  // Sınıf sıralamasının okuduğu kayıt: profilin e-posta ve okul adı içermeyen kopyası.
+  useEffect(() => {
+    if (!currentUser || !userProfile) return;
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, 'users', currentUser.uid));
+        if (!snap.exists()) return;
+        const p = snap.data() as UserProfile;
+        await setDoc(doc(db, 'leaderboard', currentUser.uid), {
+          userId: currentUser.uid,
+          name: p.name,
+          studentNumber: p.studentNumber || '',
+          classCode: p.classCode,
+          role: p.role,
+          totalScore: p.totalScore || 0,
+          totalStars: p.totalStars || 0,
+          completedTopicsCount: p.completedTopicsCount || 0,
+          badges: p.badges || [],
+          updatedAt: new Date().toISOString(),
+        });
+      } catch (err) {
+        console.warn('Leaderboard sync note:', err);
+      }
+    })();
+  }, [currentUser, userProfile]);
+
   // Listen to Firebase Auth state
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {

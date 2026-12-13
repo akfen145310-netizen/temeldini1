@@ -19,38 +19,74 @@ service cloud.firestore {
       return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
-    // Users Collection
+    // 'DKA-5A' öğretmensiz bireysel kullanım kodudur: kimse sahiplenemez, kimse başkasını göremez.
+    function classroomPath(code) {
+      return /databases/$(database)/documents/classrooms/$(code);
+    }
+
+    function isTeacherOf(code) {
+      return isSignedIn() && code != 'DKA-5A'
+        && exists(classroomPath(code))
+        && get(classroomPath(code)).data.teacherId == request.auth.uid;
+    }
+
+    // Öğrenci yalnız bir öğretmenin açtığı sınıfa (ya da bireysel koda) kaydolabilir.
+    function joinable(code) {
+      return code == 'DKA-5A' || exists(classroomPath(code));
+    }
+
+    function myClassCode() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.classCode;
+    }
+
+    // Users: ad, e-posta ve okul numarasını yalnız kullanıcının kendisi ve sınıfının öğretmeni görür.
     match /users/{userId} {
-      allow get: if isSignedIn() && isValidId(userId);
-      allow list: if isSignedIn();
-      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId 
+      allow get: if isOwner(userId) || (isSignedIn() && isTeacherOf(resource.data.classCode));
+      allow list: if isSignedIn() && isTeacherOf(resource.data.classCode);
+      allow create: if isOwner(userId) && isValidId(userId)
         && request.resource.data.userId == userId
         && request.resource.data.name is string && request.resource.data.name.size() <= 100
         && request.resource.data.email is string && request.resource.data.email.size() <= 150
-        && request.resource.data.classCode is string && request.resource.data.classCode.size() <= 50;
-      allow update: if isOwner(userId) && request.resource.data.userId == userId;
+        && request.resource.data.classCode is string && request.resource.data.classCode.size() <= 50
+        && joinable(request.resource.data.classCode);
+      allow update: if isOwner(userId) && request.resource.data.userId == userId
+        && (request.resource.data.classCode == resource.data.classCode
+            || joinable(request.resource.data.classCode));
       allow delete: if false;
     }
 
-    // Classrooms Collection
+    // Sınıf sıralaması: e-posta ve okul adı taşımayan ayrı kayıt; yalnız aynı sınıftakiler görür.
+    match /leaderboard/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if isSignedIn() && resource.data.classCode != 'DKA-5A'
+        && resource.data.classCode == myClassCode();
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['userId', 'name', 'studentNumber', 'classCode', 'role',
+             'totalScore', 'totalStars', 'completedTopicsCount', 'badges', 'updatedAt'])
+        && request.resource.data.userId == userId
+        && request.resource.data.classCode == myClassCode();
+      allow delete: if false;
+    }
+
+    // Classrooms: sınıfı yalnız sahibi olan öğretmen değiştirebilir; başkasının kodu ele geçirilemez.
     match /classrooms/{classCode} {
       allow get: if isSignedIn() && isValidId(classCode);
-      allow list: if isSignedIn();
-      allow create: if isSignedIn() && isValidId(classCode) 
+      allow create: if isSignedIn() && isValidId(classCode) && classCode != 'DKA-5A'
         && request.resource.data.code == classCode
         && request.resource.data.teacherId == request.auth.uid;
-      allow update: if isSignedIn() && isValidId(classCode);
+      allow update: if isSignedIn() && resource.data.teacherId == request.auth.uid
+        && request.resource.data.teacherId == request.auth.uid;
       allow delete: if false;
     }
 
-    // User Activities Collection
+    // User Activities: herkes yalnız kendi kaydını okur ve yazar.
     match /userActivities/{activityDocId} {
-      allow get: if isSignedIn() && isValidId(activityDocId);
-      allow list: if isSignedIn();
-      allow create: if isSignedIn() && isValidId(activityDocId) 
+      allow get, list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(activityDocId)
+        && activityDocId.matches('^' + request.auth.uid + '_.*')
         && request.resource.data.userId == request.auth.uid;
-      allow update: if isSignedIn() && isValidId(activityDocId) 
-        && (resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid);
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
       allow delete: if false;
     }
   }

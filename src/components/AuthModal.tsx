@@ -32,7 +32,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [className, setClassName] = useState('5-A');
   const [studentNumber, setStudentNumber] = useState('');
   const [classCode, setClassCode] = useState('DKA-5A');
-  const [teacherCreatedCode, setTeacherCreatedCode] = useState('DKA-5A');
+  // Tahmin edilmesi zor, rastgele bir sınıf kodu önerilir; öğretmen değiştirebilir.
+  const [teacherCreatedCode, setTeacherCreatedCode] = useState(
+    () => 'DK-' + Math.random().toString(36).slice(2, 8).toUpperCase()
+  );
 
   if (!isOpen) return null;
 
@@ -109,26 +112,22 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         try {
           await setDoc(classRef, classroomData, { merge: true });
         } catch (err) {
-          handleFirestoreError(err, OperationType.WRITE, `classrooms/${targetClassCode}`);
+          console.error('Classroom save error:', err);
+          setError('Bu sınıf kodu kullanılamıyor (başka bir öğretmene ait ya da ayrılmış). Lütfen farklı bir kod yazın.');
+          setLoading(false);
+          return;
         }
       } else {
-        // If student, check if classroom exists or ensure a default one
-        const classRef = doc(db, 'classrooms', targetClassCode);
-        const classSnap = await getDoc(classRef);
-        if (!classSnap.exists()) {
-          // Initialize classroom stub so teacher or students can join smoothly
-          await setDoc(classRef, {
-            code: targetClassCode,
-            teacherId: 'teacher-system',
-            teacherName: 'Din Kültürü Öğretmeni',
-            school: school.trim() || 'Ortaokul',
-            className: className.trim() || AKTIF_KITAP.kisaAd,
-            studentCount: 1,
-            createdAt: now,
-          });
+        // Öğrenci yalnız öğretmenin açtığı sınıfa katılır; 'DKA-5A' öğretmensiz bireysel kullanımdır.
+        if (targetClassCode !== 'DKA-5A') {
+          const classSnap = await getDoc(doc(db, 'classrooms', targetClassCode));
+          if (!classSnap.exists()) {
+            setError('Bu katılım koduyla açılmış bir sınıf yok. Kodu öğretmeninden kontrol et ya da DKA-5A ile bireysel devam et.');
+            setLoading(false);
+            return;
+          }
         }
       }
-
       const newProfile: UserProfile = {
         userId: currentUser.uid,
         name: name.trim(),
