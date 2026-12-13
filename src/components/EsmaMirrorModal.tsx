@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { esmaList } from '../data/esmaData';
+import { AKTIF_KITAP } from '../data/kitaplar';
 import { Sparkles, X, Heart, Star, BookOpen, Quote } from 'lucide-react';
 import { sound } from '../utils/audio';
 
@@ -31,7 +32,7 @@ export const EsmaMirrorModal: React.FC<EsmaMirrorModalProps> = ({ isOpen, onClos
                 Esmâ-i Hüsnâ Aynası
               </h2>
               <p className="text-xs text-slate-600">
-                5. Sınıf Müfredatında Öğretilen 12 İlahi İsim, Şiirleri ve Tefekkürü
+                {AKTIF_KITAP.kisaAd} programında öğretilen {esmaList.length} ilahi isim
               </p>
             </div>
           </div>
@@ -63,13 +64,18 @@ export const EsmaMirrorModal: React.FC<EsmaMirrorModalProps> = ({ isOpen, onClos
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
               }`}
             >
-              {u === 'all' ? 'Tüm İsimler (12)' : `${u}. Ünite`}
+              {u === 'all' ? `Tüm İsimler (${esmaList.length})` : `${u}. Ünite`}
             </button>
           ))}
         </div>
 
         {/* Cards Grid */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filtered.length === 0 && (
+            <p className="text-sm text-slate-500 md:col-span-2">
+              Bu kitabın programında esmaülhüsna konusu ayrıca yer almıyor.
+            </p>
+          )}
           {filtered.map((item, idx) => (
             <div
               key={idx}

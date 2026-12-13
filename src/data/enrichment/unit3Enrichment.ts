@@ -4,7 +4,7 @@ export const unit3Enrichment: Record<string, EnrichmentSection> = {
   '3.1': {
     title: 'Mahremiyette Ölçümüz: Beden, Mekân ve Bilgi Mahremiyeti',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Deniz Dibindeki Sedefli İnci ve Özel Bahçenin Çitleri',
       parableStory: 'Bir dalgıç denizin derinliklerine daldı. Orada binlerce çakıl taşı ve kaya gördü. Çakıl taşları her yerde açıkta duruyor, dalgalarla ayaklar altında eziliyordu. Fakat derin bir yarığın içinde göz kamaştırıcı bir inci vardı. Bu inci, sedef adı verilen sert, kilitli ve şefkatli bir kabuğun içinde gizlenmişti. Kabuk, inciyi çamurdan, yırtıcı balıklardan ve kirlilikten koruyordu. Dalgıç sonra karaya çıktı. Herkesin girebildiği tozlu bir cadde ile etrafı zarif ahşap çitlerle ve sarmaşıklarla çevrilmiş özel bir gül bahçesi gördü. Bahçenin kapısında "Lütfen İzin İsteyiniz" yazıyordu. Çitler bahçeyi hapsediyor muydu? Asla! Çitler, o goncaların ezilmesini, hoyratça koparılmasını engelliyor ve bahçenin güzelliğini koruyordu.',
       transitionToTruth: 'İşte insanın bedeni, evi ve özel hayatı o nadide inci ve korunaklı gül bahçesi gibidir. İslam’ın emrettiği mahremiyet ölçüleri (tesettür, mekân mahremiyeti ve bilgi mahremiyeti) insanı kısıtlayan bir pranga değil; insan onurunu, iffetini ve haysiyetini çiğnenmekten koruyan ilahi bir sedef kabuğudur.',
@@ -68,7 +68,7 @@ export const unit3Enrichment: Record<string, EnrichmentSection> = {
   '3.2': {
     title: 'Kardeşlikte Ölçümüz: Ümmet Bilinci, Haklar ve Îsâr Ahlakı',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Bir Bedenin Organları ve Kenetlenmiş Taş Kale',
       parableStory: 'Bir ustanın inşa ettiği muazzam bir taş kale vardı. Kaledeki yüz binlerce taş tek bir harçla birbirine sımsıkı bağlanmıştı. Düşman orduları toplarla saldırdığında tek bir taşı yerinden oynatamadı; çünkü o taş diğer bütün taşların gücünü arkasında hissediyordu. Sonra bir bilge adam yanındaki gence sordu: "Gözüne küçük bir toz kaçtığında ne olur?" Genç cevap verdi: "Bütün bedenim acı çeker; elim hemen gözüme koşar, diğer gözüm kapanır, kalbim sıkışır ve uyuyamam." Bilge gülümsedi: "İşte müminlerin kardeşliği hem o kenetlenmiş taş kaledir hem de tek bir bedenin organlarıdır."',
       transitionToTruth: 'İslam kardeşliği kan bağıyla sınırlı değildir; tevhid inancıyla yeryüzündeki 2 milyar Müslümanı tek bir aile kılan evrensel bir bağdır. Doğu Türkistan’daki bir yetimin gözyaşı veya Filistin’deki bir annenin feryadı, İstanbul’daki bir müminin yüreğini sızlatmıyorsa iman kardeşliğimizde bir eksiklik var demektir.',
@@ -132,7 +132,7 @@ export const unit3Enrichment: Record<string, EnrichmentSection> = {
   '3.3': {
     title: 'Tasarrufta Ölçümüz: İsraf ve Cimrilikten Kaçınma, Sıfır Atık Şuuru',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Kâinattaki Kusursuz Sıfır Atık Fabrikası',
       parableStory: 'Bir mühendis, kâinat adı verilen trilyonlarca metrekarelik devasa fabrikayı incelemeye koyuldu. Milyarlarca ağaç sonbaharda yaprak döküyor, milyarlarca hayvan ve böcek ölüyordu. Normalde yeryüzünün birkaç gün içinde kokmuş bir çöplüğe dönmesi gerekirdi. Fakat mühendis hayretle gördü ki: Tek bir çürük yaprak bile zayi edilmiyordu! Bakteriler, karıncalar ve mantarlar o yaprakları alıp toprağa bereketli bir gübreye dönüştürüyordu. Canlıların nefesle dışarı attığı zehirli gazı ağaçlar emip saf oksijene çeviriyordu. Fabrikada sıfır atık ve muazzam bir tasarruf kanunu işliyordu. Mühendis anladı ki: Bu fabrikanın Sahibi israfı asla sevmez; her zerreyi bir hikmetle ölçüp biçmiştir.',
       transitionToTruth: 'Yüce Allah kâinatı tasarruf, iktisat ve hikmet üzere yaratmıştır. İnsanoğlunun ise musluğu sonuna kadar açıp suları heba etmesi, tabaklarda yemek bırakması ve saatlerini boş ekranlarda tüketmesi bu ilahi intizama karşı büyük bir nankörlüktür. Tasarruf sadece para biriktirmek değil; Allah’ın nimetlerine duyulan derin bir saygıdır.',
@@ -196,7 +196,7 @@ export const unit3Enrichment: Record<string, EnrichmentSection> = {
   '3.4': {
     title: 'Allah’ın Güzel İsimleri: el-Hafîz, el-Vedûd, el-Kerîm',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Korumalı Tohum Sandığı, Şefkatli Kuş Kalbi ve İkram Yağmuru',
       parableStory: 'Bir padişahın üç muhteşem hazinedarı vardı: 1. Hazinedar (el-Hafîz): Şehrin en kıymetli tohumlarını çelik kasalarda saklar, üzerlerine hiçbir tozun konmasına izin vermez, kütüphanedeki en eski kitapların tek bir kelimesini bile unutturmazdı. 2. Hazinedar (el-Vedûd): Şehirdeki bütün yetim çocukları, yaralı kuşları şefkatle bağrına basar, herkese sevgi dolu tebessümler dağıtır, kalpleri muhabbetle eritirdi. 3. Hazinedar (el-Kerîm): Sarayın ambarlarını sonuna kadar açar, hiç kimseye "Sen kimsin?" diye sormadan, karşılık ve teşekkür beklemeden kucak dolusu meyveler, elbiseler ve hediyeler dağıtırdı.',
       transitionToTruth: 'Bu kâinat o saraydır. Yüce Allah el-Hafîz ismiyle dev incir ağacının bütün programını küçücük bir çekirdekte korur, amellerimizi zayi etmez, gökyüzünü Dünya’ya koruyucu tavan yapar. el-Vedûd ismiyle yarattığı her varlığa sevgi bahşeder; annelerin yüreğindeki şefkat O’nun muhabbetinin damlasıdır. el-Kerîm ismiyle ise kapkara topraktan binbir çeşit lezzette meyveleri bize ikram eder; cömertliği sonsuzdur.',

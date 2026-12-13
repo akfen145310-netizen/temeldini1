@@ -1,6 +1,6 @@
 {
-  "name": "5. Sınıf Din Keşif Atölyesi",
-  "description": "5. Sınıf Temel Dinî Bilgiler ders kitabı kazanımlarına uygun, doğayı ve evreni okuyan tefekkür ve hikaye odaklı interaktif öğrenme platformu.",
+  "name": "Temel Dinî Bilgiler Keşif Atölyesi",
+  "description": "Ortaokul ve lise Temel Dinî Bilgiler (İslam 1-2) kitaplarına uygun, doğayı ve evreni okuyan tefekkür ve hikâye odaklı interaktif öğrenme platformu.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,5 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { allUnits, getAllSubTopics, getSubTopicById, getUnitBySubTopicId } from './data/curriculumData';
+import { AKTIF_KITAP, depoAnahtari, etkinlikKimligi } from './data/kitaplar';
+
+// Ortaokul İslam 1 eski uygulamanın puan alanlarını kullanır; diğer kitaplar profilde kendi alt alanına yazar.
+function puanAlani(veri: Record<string, number | string>) {
+  return AKTIF_KITAP.id === 'oo-islam1' ? veri : { kitapPuanlari: { [AKTIF_KITAP.id]: veri } };
+}
+function uzakPuan(profile: UserProfile): { totalScore: number; totalStars: number } {
+  if (AKTIF_KITAP.id === 'oo-islam1') return { totalScore: profile.totalScore || 0, totalStars: profile.totalStars || 0 };
+  const p = profile.kitapPuanlari?.[AKTIF_KITAP.id];
+  return { totalScore: p?.totalScore || 0, totalStars: p?.totalStars || 0 };
+}
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { TopicViewer } from './components/TopicViewer';
@@ -31,28 +42,28 @@ export default function App() {
 
   // Activities & Mistakes Tracking State (Keyed by subTopicId e.g. "1.1")
   const [activities, setActivities] = useState<Record<string, UserActivityRecord>>(() => {
-    const saved = localStorage.getItem('din_atolyesi_activities');
+    const saved = localStorage.getItem(depoAnahtari('activities'));
     return saved ? JSON.parse(saved) : {};
   });
 
   // Gamification & Progress State
   const [score, setScore] = useState<number>(() => {
-    const saved = localStorage.getItem('din_atolyesi_score');
+    const saved = localStorage.getItem(depoAnahtari('score'));
     return saved ? parseInt(saved, 10) : 0;
   });
 
   const [totalStars, setTotalStars] = useState<number>(() => {
-    const saved = localStorage.getItem('din_atolyesi_stars');
+    const saved = localStorage.getItem(depoAnahtari('stars'));
     return saved ? parseInt(saved, 10) : 0;
   });
 
   const [completedSubTopicIds, setCompletedSubTopicIds] = useState<string[]>(() => {
-    const saved = localStorage.getItem('din_atolyesi_completed_topics');
+    const saved = localStorage.getItem(depoAnahtari('completed_topics'));
     return saved ? JSON.parse(saved) : [];
   });
 
   const [subTopicScores, setSubTopicScores] = useState<Record<string, number>>(() => {
-    const saved = localStorage.getItem('din_atolyesi_topic_scores');
+    const saved = localStorage.getItem(depoAnahtari('topic_scores'));
     return saved ? JSON.parse(saved) : {};
   });
 
@@ -74,23 +85,23 @@ export default function App() {
 
   // Synchronize localStorage
   useEffect(() => {
-    localStorage.setItem('din_atolyesi_score', score.toString());
+    localStorage.setItem(depoAnahtari('score'), score.toString());
   }, [score]);
 
   useEffect(() => {
-    localStorage.setItem('din_atolyesi_stars', totalStars.toString());
+    localStorage.setItem(depoAnahtari('stars'), totalStars.toString());
   }, [totalStars]);
 
   useEffect(() => {
-    localStorage.setItem('din_atolyesi_completed_topics', JSON.stringify(completedSubTopicIds));
+    localStorage.setItem(depoAnahtari('completed_topics'), JSON.stringify(completedSubTopicIds));
   }, [completedSubTopicIds]);
 
   useEffect(() => {
-    localStorage.setItem('din_atolyesi_topic_scores', JSON.stringify(subTopicScores));
+    localStorage.setItem(depoAnahtari('topic_scores'), JSON.stringify(subTopicScores));
   }, [subTopicScores]);
 
   useEffect(() => {
-    localStorage.setItem('din_atolyesi_activities', JSON.stringify(activities));
+    localStorage.setItem(depoAnahtari('activities'), JSON.stringify(activities));
   }, [activities]);
 
   // Listen to Firebase Auth state
@@ -106,12 +117,13 @@ export default function App() {
             const profile = docSnap.data() as UserProfile;
             setUserProfile(profile);
 
-            // Sync scores from remote if higher
-            if (profile.totalScore > score) {
-              setScore(profile.totalScore);
+            // Sync scores from remote if higher (yalnız aktif kitabın puanı)
+            const uzak = uzakPuan(profile);
+            if (uzak.totalScore > score) {
+              setScore(uzak.totalScore);
             }
-            if (profile.totalStars > totalStars) {
-              setTotalStars(profile.totalStars);
+            if (uzak.totalStars > totalStars) {
+              setTotalStars(uzak.totalStars);
             }
 
             // Fetch user activities from Firestore
@@ -121,6 +133,8 @@ export default function App() {
               const remoteActs: Record<string, UserActivityRecord> = {};
               actSnap.forEach((doc) => {
                 const act = doc.data() as UserActivityRecord;
+                // Eski kayıtlarda kitapId yoktur: bunlar Ortaokul İslam 1'e aittir.
+                if ((act.kitapId || 'oo-islam1') !== AKTIF_KITAP.id) return;
                 remoteActs[act.subTopicId] = act;
               });
               if (Object.keys(remoteActs).length > 0) {
@@ -198,8 +212,7 @@ export default function App() {
         await setDoc(
           userRef,
           {
-            totalScore: nextScore,
-            totalStars: nextStars,
+            ...puanAlani({ totalScore: nextScore, totalStars: nextStars }),
             updatedAt: new Date().toISOString(),
           },
           { merge: true }
@@ -232,7 +245,7 @@ export default function App() {
         await setDoc(
           userRef,
           {
-            completedTopicsCount: nextCompleted.length,
+            ...puanAlani({ completedTopicsCount: nextCompleted.length }),
             updatedAt: new Date().toISOString(),
           },
           { merge: true }
@@ -258,7 +271,8 @@ export default function App() {
     );
 
     const record: UserActivityRecord = {
-      id: currentUser ? `${currentUser.uid}_${activityData.subTopicId}` : `local_${activityData.subTopicId}`,
+      id: etkinlikKimligi(currentUser?.uid || 'local', activityData.subTopicId),
+      kitapId: AKTIF_KITAP.id,
       userId: currentUser?.uid || 'guest-student',
       classCode: userProfile?.classCode || 'DKA-5A',
       subTopicId: activityData.subTopicId,
@@ -302,7 +316,8 @@ export default function App() {
           updatedAt: new Date().toISOString(),
         }
       : {
-          id: currentUser ? `${currentUser.uid}_${subTopicId}` : `local_${subTopicId}`,
+          id: etkinlikKimligi(currentUser?.uid || 'local', subTopicId),
+          kitapId: AKTIF_KITAP.id,
           userId: currentUser?.uid || 'guest-student',
           classCode: userProfile?.classCode || 'DKA-5A',
           subTopicId,
@@ -445,6 +460,7 @@ export default function App() {
             onOpenNotebookWithPrompt={openNotebookWithPrompt}
             onOpenRemedyModal={() => setIsRemedyOpen(true)}
             onSaveActivity={handleSaveActivity}
+            onGoToTopic={setActiveSubTopicId}
           />
         </main>
       </div>

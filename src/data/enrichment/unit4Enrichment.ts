@@ -4,7 +4,7 @@ export const unit4Enrichment: Record<string, EnrichmentSection> = {
   '4.1': {
     title: 'Müslüman İrade Sahibidir: Öz Denetim, Sabır ve Sorumluluk Bilinci',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Fırtınalı Denizdeki Geminin Dümeni ve Şahlanan Atın Dizginleri',
       parableStory: 'Bir yolcu iki farklı süvari gördü. Birinci süvari, kuvvetli ve vahşi bir ata binmişti. Fakat atın ne gemi vardı ne de dizgini. At nereye isterse oraya koşuyor, uçurumlara doğru şahlanıyor, süvari ise korku içinde "Beni kurtarın!" diye bağırıyordu. İkinci süvari ise aynı kuvvetteki atın dizginlerini ustaca kavramıştı. At sağa gitmek istese dizgini çeker, sola yönlendirir; uçurumu görünce durdurur, çiçekli güvenli yola sürerdi. Bilge adam dedi ki: "İşte o vahşi at insanın nefsi ve anlık hevesleridir. Dizgin ise insanın aklı ve ilahi vahiyle terbiye edilmiş iradesidir. Dizgini elinde olan menzile ulaşır; dizginsiz olan ise nefsinin esiri olur."',
       transitionToTruth: 'Yüce Allah insanı melekler gibi zorunlu itaat eden veya hayvanlar gibi sadece içgüdüyle hareket eden bir varlık olarak yaratmamıştır. İnsana akıl ve "cüz’i irade" vererek onu kâinatın halifesi ve imtihanın muhatabı kılmıştır. İrade; canımızın her istediğini pervasızca yapmak değil, doğru olanı seçebilme ve nefsin zararlı arzularına "Dur!" diyebilme gücüdür.',
@@ -68,7 +68,7 @@ export const unit4Enrichment: Record<string, EnrichmentSection> = {
   '4.2': {
     title: 'Müslüman İlim ile Yücelir: Araştırma Titizliği, İmam Buhârî ve Faydalı İlim',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Kâinat Kütüphanesi ve Altın Anahtarlı Araştırmacı',
       parableStory: 'Karanlık bir gecede devasa bir saray kütüphanesine giren iki kişi vardı. Birinci kişi elinde kör bir fenerle dolanıyordu; raflardaki milyonlarca cilt kitabı sadece cilt kapaklarının rengine göre saydı, "Bunlar eski püskü kağıtlar" deyip kütüphanede uyuyakaldı. İkinci araştırmacı ise kütüphanenin Kapı Muhafızı’ndan altın bir okuma anahtarı (İlim ve Tefekkür) aldı. Kitapları açtığında hayretler içinde kaldı: Bir kitap yıldızların dönüş matematiğini, bir diğeri kalbin damarlarındaki mucizevi akışı, bir başkası karıncaların mimarisini anlatıyordu. Her sayfayı okudukça hayranlığı katbekat arttı ve o sarayın Sultanı’na derin bir sevgi ve hürmetle bağlandı.',
       transitionToTruth: 'Bu kâinat o saray kütüphanesidir. İslam dini ilk emri "Yaratan Rabbinin adıyla oku!" olan bir ilim ve hikmet medeniyetidir. Kur’an-ı Kerim hem vahyedilen ayetleri hem de kâinattaki kevnî ayetleri (fizik, biyoloji, astronomi, tıp) incelemeyi emreder. İlim, insanı cehalet karanlığından çıkarıp Yaratıcısının sonsuz ilmine ulaştıran en nurlu merdivendir.',
@@ -132,7 +132,7 @@ export const unit4Enrichment: Record<string, EnrichmentSection> = {
   '4.3': {
     title: 'Müslüman Hayâ ile Güzelleşir: Edep, İffet, Hz. Osman ve Dijital Hayâ',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Zarif Çiçeğin Çiy Damlası ve Görünmez Koruyucu Kalkan',
       parableStory: 'Bir gül goncasının üzerinde sabah güneşinde parıldayan billur bir çiy damlası vardı. Bir rüzgâr esti ve dedi ki: "O çiy damlasını üzerinden at, senin güzelliğini gizliyor!" Gül goncası cevap verdi: "O çiy damlası benim hayâm ve letafetimdir. O olmazsa güneş beni kurutur, tozlar üzerimi kaplar ve kokum solar." Bilge bir nakkaş da padişahın kızına bir elbise dikmişti; elbise öyle asil ve zarifti ki prensese bakan herkes onda sadece bir edep, vakar ve hürmet hissi bulurdu. Nakkaş dedi ki: "Hayâ, insanın ruhuna giydirilmiş en asil ilahi tül ve koruyucu kalkandır; o tül yırtıldığında insan kabalığın ve çirkinliğin batağına düşer."',
       transitionToTruth: 'Hayâ; insanın fıtratındaki en zarif süs ve kötülüklere karşı en sağlam kalkandır. Hayâ, sadece insanlardan utanmak değil; kimsenin olmadığı yerde bile "Rabbim beni görüyor" bilinciyle edep ve nezaketini korumaktır. Peygamberimizin buyurduğu gibi "Hayâ imandandır ve hayâ ancak hayır getirir."',
@@ -196,7 +196,7 @@ export const unit4Enrichment: Record<string, EnrichmentSection> = {
   '4.4': {
     title: 'Allah’ın Güzel İsimleri: el-Muktedir, el-Hakîm, el-Cemîl',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Kudretli Hükümdarın Sanat Galerisi ve Hikmetli Şaheseri',
       parableStory: 'Bir seyyah, dünyanın en kudretli padişahının sergi sarayına davet edildi. Sarayda üç büyüleyici özellik vardı: 1. Sonsuz Güç ve Kudret (el-Muktedir): Padişah devasa dağları yerinden oynatıyor, koca ırmakların yatağını bir işaretiyle çeviriyordu; gücüne hiçbir engel çıkamıyordu. 2. Şaşmaz Hikmet ve Fayda (el-Hakîm): Saraydaki en küçük vida bile boşuna konmamıştı; saatin çarklarındaki her dişli bir amaca hizmet ediyor, hiçbir israf ve anlamsızlık bulunmuyordu. 3. Büyüleyici Güzellik ve Zarafet (el-Cemîl): Bütün o devasa makinelerin üzeri rengârenk nakışlarla, mis kokulu çiçeklerle süslenmişti. Güç tek başına korkutabilirdi; ama o güç hikmetle planlanmış ve eşsiz bir cemal ile donatılmıştı.',
       transitionToTruth: 'Bu kâinat o padişahın sergisidir. Yüce Allah el-Muktedir ismiyle milyarlarca galaksiyi boşlukta döndürür; O’nun için bir atomu yaratmakla evreni yaratmak birdir. el-Hakîm ismiyle sineğin kanadından insanın gözüne kadar her şeyi binbir hikmet ve faydayla donatmıştır; abes hiçbir iş yapmaz. el-Cemîl ismiyle ise kelebeğin kanadını süsler, gün batımını bir tablo gibi boyar. Kudret yaratır, hikmet ölçer, cemal güzelleştirir.',

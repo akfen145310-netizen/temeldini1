@@ -17,6 +17,7 @@ import {
 import { sound } from '../utils/audio';
 import { UserProfile } from '../types';
 import { PWAInstallButton } from './PWAInstallButton';
+import { AKTIF_KITAP, KITAPLAR, KitapId, kitapDegistir } from '../data/kitaplar';
 
 interface NavbarProps {
   score: number;
@@ -63,9 +64,23 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                MEB 5. Sınıf Müfredatı
-              </span>
+              <label className="sr-only" htmlFor="kitap-secici">Kitap seç</label>
+              <select
+                id="kitap-secici"
+                value={AKTIF_KITAP.id}
+                onChange={(e) => {
+                  sound.playClick();
+                  kitapDegistir(e.target.value as KitapId);
+                }}
+                className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 cursor-pointer"
+                title="Kitabı değiştir"
+              >
+                {KITAPLAR.map((k) => (
+                  <option key={k.id} value={k.id}>
+                    {k.kisaAd}{k.durum === 'taslak' ? ' (hazırlanıyor)' : ''}
+                  </option>
+                ))}
+              </select>
               <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
                 <Sparkles className="w-3 h-3" /> Tefekkür & Hikmet
               </span>

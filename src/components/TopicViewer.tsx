@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SubTopic, Unit } from '../types';
 import { EnrichmentView } from './EnrichmentView';
+import { YerIsareti, YerKaydi } from './YerIsareti';
 import {
   Sparkles,
   Compass,
@@ -23,7 +24,10 @@ import {
 import { sound } from '../utils/audio';
 import confetti from 'canvas-confetti';
 
+type Sekme = 'section1' | 'enrichment' | 'section2' | 'section3' | 'section4' | 'classic';
+
 interface TopicViewerProps {
+  onGoToTopic: (topicId: string) => void;
   topic: SubTopic;
   unit: Unit;
   onNavigateNext?: () => void;
@@ -52,8 +56,10 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
   onOpenNotebookWithPrompt,
   onOpenRemedyModal,
   onSaveActivity,
+  onGoToTopic,
 }) => {
-  const [activeTab, setActiveTab] = useState<'section1' | 'enrichment' | 'section2' | 'section3' | 'section4'>('section1');
+  const [activeTab, setActiveTab] = useState<Sekme>('section1');
+  const hedefRef = useRef<YerKaydi<Sekme> | null>(null);
   const [mistakeList, setMistakeList] = useState<string[]>([]);
 
   // Section 2: Revealed dialogues state
@@ -74,6 +80,25 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
     setMcAnswers({});
     setTestSubmitted(false);
   }, [topic.id]);
+
+  // Yer işaretine dönüş: konu yüklendikten sonra sekme ve kaydırma konumu geri getirilir.
+  const yereDon = (kayit: YerKaydi<Sekme>) => {
+    setActiveTab(kayit.sekme);
+    setTimeout(() => window.scrollTo({ top: kayit.y, behavior: 'smooth' }), 100);
+  };
+  useEffect(() => {
+    const hedef = hedefRef.current;
+    if (hedef && hedef.konu === topic.id) {
+      hedefRef.current = null;
+      yereDon(hedef);
+    }
+  }, [topic.id]);
+
+  const yereGit = (kayit: YerKaydi<Sekme>) => {
+    if (kayit.konu === topic.id) return yereDon(kayit);
+    hedefRef.current = kayit;
+    onGoToTopic(kayit.konu);
+  };
 
   const toggleDialogue = (id: string) => {
     sound.playClick();
@@ -99,6 +124,11 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
   };
 
   const submitTest = () => {
+    // Testi hazırlanmamış (taslak) konuda 0/0 "tam doğru" sayılıp puan verilmesin.
+    if (topic.section4.questions.length === 0) {
+      alert('Bu konunun testi henüz hazırlanmadı.');
+      return;
+    }
     const answeredCount = Object.keys(mcAnswers).length;
     if (answeredCount < topic.section4.questions.length) {
       alert('Lütfen tüm soruları işaretleyiniz.');
@@ -189,6 +219,14 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl">
               {topic.number}
             </span>
+            {topic.ciktiKodu && (
+              <span
+                className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-xl"
+                title="Öğretim programındaki öğrenme çıktısı"
+              >
+                {topic.ciktiKodu}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
@@ -209,6 +247,12 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
         <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
           {topic.summary}
         </p>
+        {topic.taslak && (
+          <div className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <strong>Bu konu hazırlanıyor.</strong> Ünite ve öğrenme çıktısı resmî öğretim programından alındı;
+            anlatım, soru-cevap ve testler ders kitabıyla karşılaştırılıp denetlendikten sonra eklenecek.
+          </div>
+        )}
 
         {/* 5 Interactive Section Tabs */}
         <div className="mt-6 border-t border-slate-100 pt-4 flex flex-wrap items-center gap-2 sm:gap-3">
@@ -257,7 +301,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             }`}
           >
             <MessageSquare className="w-4 h-4" />
-            <span>2. Meraklı Zihinler (10 Soru)</span>
+            <span>2. Meraklı Zihinler ({topic.section2.dialogues.length} Soru)</span>
           </button>
 
           <button
@@ -273,7 +317,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             }`}
           >
             <Zap className="w-4 h-4" />
-            <span>3. Hızlı Düşün (10 Soru D/Y)</span>
+            <span>3. Hızlı Düşün ({topic.section3.questions.length} Soru D/Y)</span>
           </button>
 
           <button
@@ -290,6 +334,22 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
           >
             <Trophy className="w-4 h-4" />
             <span>4. Şampiyonlar Testi</span>
+          </button>
+
+          <button
+            onClick={() => {
+              sound.playClick();
+              setActiveTab('classic');
+            }}
+            id="tab-classic"
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+              activeTab === 'classic'
+                ? 'bg-violet-600 text-white shadow-md shadow-violet-600/25 scale-[1.02]'
+                : 'bg-slate-100 text-slate-600 hover:bg-slate-200/80'
+            }`}
+          >
+            <Trophy className="w-4 h-4" />
+            <span>5. Klasik Sınav ({topic.enrichment?.classicExamQuestions.length || 0} Soru)</span>
           </button>
         </div>
       </div>
@@ -370,8 +430,8 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
 
           {/* Ayet ve Hadis-i Şerif Panosu */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Ayetler */}
-            <div className="bg-teal-50/70 p-5 rounded-3xl border border-teal-200 space-y-3">
+            {/* Ayetler (kitabında ayet bulunmayan konularda gizlenir) */}
+            <div className={`bg-teal-50/70 p-5 rounded-3xl border border-teal-200 space-y-3 ${topic.section1.verses.length ? '' : 'hidden'}`}>
               <div className="flex items-center gap-2 text-teal-800 font-bold text-sm">
                 <Quote className="w-4 h-4" />
                 <span>Kur’an-ı Kerim’den Işıklar</span>
@@ -396,7 +456,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             </div>
 
             {/* Hadis-i Şerifler */}
-            <div className="bg-amber-50/70 p-5 rounded-3xl border border-amber-200 space-y-3">
+            <div className={`bg-amber-50/70 p-5 rounded-3xl border border-amber-200 space-y-3 ${topic.section1.hadiths.length ? '' : 'hidden'}`}>
               <div className="flex items-center gap-2 text-amber-800 font-bold text-sm">
                 <Sparkles className="w-4 h-4" />
                 <span>Peygamberimizden (s.a.v) Öğütler</span>
@@ -455,7 +515,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
                   Daha Fazla İçerik, Temsili Hikâyeler ve Klasik Sınav Soruları
                 </h4>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  Veli ve öğretmenler için Risale-i Nur mantığıyla temsilden hakikate anlatımlar, kavram tanımları ve sınav soruları Zenginleştirin bölümünde hazır!
+                  Veli ve öğretmenler için temsilden hakikate anlatımlar, kavram tanımları ve sınav soruları Zenginleştirin bölümünde hazır!
                 </p>
               </div>
             </div>
@@ -491,7 +551,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
               }}
               className="flex items-center gap-2 px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
             >
-              <span>2. Meraklı Zihinler (10 Soru) Bölümüne Geç</span>
+              <span>2. Meraklı Zihinler ({topic.section2.dialogues.length} Soru) Bölümüne Geç</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -517,6 +577,24 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
         </div>
       )}
 
+      {/* 5. KLASİK SINAV: Şampiyonlar Testi'nin yanında */}
+      {activeTab === 'classic' && (
+        <div className="space-y-6">
+          {topic.enrichment && topic.enrichment.classicExamQuestions.length > 0 ? (
+            <EnrichmentView
+              topic={topic}
+              unit={unit}
+              enrichment={topic.enrichment}
+              gorunum="klasik"
+            />
+          ) : (
+            <div className="bg-white p-8 rounded-3xl border border-slate-200 text-center text-slate-500">
+              Bu konunun klasik sınav soruları hazırlanıyor.
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 💬 [BÖLÜM 2: MERAKLI ZİHİNLER - Etkileşimli Soru Cevap] */}
       {activeTab === 'section2' && (
         <div className="space-y-6">
@@ -526,10 +604,10 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             </div>
             <div>
               <h2 className="text-base font-bold text-sky-950">
-                Meraklı Zihinler: Öğrenci Soruyor, Bilge Rehber Açıklıyor (10 Soru)
+                Meraklı Zihinler: Öğrenci Soruyor, Bilge Rehber Açıklıyor ({topic.section2.dialogues.length} Soru)
               </h2>
               <p className="text-xs sm:text-sm text-sky-800 mt-0.5">
-                Bir 6. sınıf öğrencisinin aklına gelebilecek en samimi 10 soru ve tefekkür dolu tatmin edici yanıtlar. Sorulara tıklayarak cevabı açabilirsin!
+                Bir öğrencinin aklına gelebilecek en samimi sorular ve tefekkür dolu tatmin edici yanıtlar. Sorulara tıklayarak cevabı açabilirsin!
               </p>
             </div>
           </div>
@@ -646,7 +724,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
             </div>
             <div>
               <h2 className="text-base font-bold text-amber-950">
-                Hızlı Düşün: Doğru mu, Yanlış mı? (10 Soru)
+                Hızlı Düşün: Doğru mu, Yanlış mı? ({topic.section3.questions.length} Soru)
               </h2>
               <p className="text-xs sm:text-sm text-amber-800 mt-0.5">
                 Aşağıdaki 10 can alıcı önermeyi oku ve kararını ver! Doğru bildiğin her soru için +10 Puan ve yıldız kazanırsın.
@@ -783,7 +861,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
                 Şampiyonlar Testi: Yeni Nesil Beceri Temelli Sorular
               </h2>
               <p className="text-xs sm:text-sm text-violet-800 mt-0.5">
-                5. sınıf seviyesine uygun, hikaye ve senaryolarla zenginleştirilmiş 3 soruluk görev. Tüm soruları doğru cevapla, 50 puan ve şampiyonluk rozeti kazan!
+                Seviyene uygun, hikâye ve senaryolarla zenginleştirilmiş {topic.section4.questions.length} soruluk görev. Tüm soruları doğru cevapla, 50 puan ve şampiyonluk rozeti kazan!
               </p>
             </div>
           </div>
@@ -966,6 +1044,7 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
           </div>
         </div>
       )}
+      <YerIsareti konuId={topic.id} sekme={activeTab} onGit={yereGit} />
     </div>
   );
 };

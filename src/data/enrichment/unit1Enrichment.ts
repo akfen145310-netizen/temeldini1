@@ -4,7 +4,7 @@ export const unit1Enrichment: Record<string, EnrichmentSection> = {
   '1.1': {
     title: 'Kur’an ve Sünnet: Kâinat Kitabının İlahi Rehberliği',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'İki Seyyah ve Esrarengiz Ülkenin Padişah Fermanı',
       parableStory: 'İki yolcu, akıllara durgunluk veren bir ülkeye girdiler. Her köşede harika makineler, şelaleler, paha biçilmez saraylar ve leziz meyvelerle donatılmış bahçeler vardı. Ancak bu ülkede kapılarda kilitler, üzerinde anlaşılması güç şifreli mühürler bulunuyordu. Birinci seyyah kibre kapılıp dedi ki: "Ben kendi aklımla bu ülkeyi çözerim, kuralları kendim koyarım." Fakat hangi meyveye el atsa zehirli çıktı, hangi kapıyı zorlasa muhafızlarca cezalandırıldı. İkinci seyyah ise ülkenin Padişahı tarafından gönderilen Yüce Fermanı (Kur’an) eline aldı; yanında da Padişah’ın bizzat görevlendirdiği Şefkatli Başkomutanı (Hz. Muhammed s.a.v) buldu. Başkomutan fermanı teker teker okudu, hangi meyvenin şifa, hangi yolun saraya ulaştırdığını gösterdi. İkinci yolcu emniyet ve saadetle yolunu tamamladı.',
       transitionToTruth: 'Bu kâinat o muazzam ülkedir; yıldızlar, galaksiler, atomlar ve hücreler o ülkenin sanatlı makineleridir. Kur’an-ı Kerim, Kâinat Sultanı’nın insanlığa hitap eden ezeli fermanıdır. Sevgili Peygamberimiz (s.a.v) ise o fermanı hayatıyla tefsir eden, her emrin nasıl yaşanacağını bizzat gösteren rehber-i ekmeldir. Sünnet olmadan Kur’an fermanı soyut kalır; Kur’an olmadan da kâinatın sırrı anlaşılamaz.',
@@ -68,7 +68,7 @@ export const unit1Enrichment: Record<string, EnrichmentSection> = {
   '1.2': {
     title: 'Niçin İnanıyorum? Fıtrat, Kâinattaki İntizam ve İman Esasları',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Kusursuz Eczanedeki İksir Şişeleri ve Usta Eczacı',
       parableStory: 'Bir seyyah harika bir eczaneye girdi. Raflarda binlerce kavanoz ve şişe vardı. Her bir şişenin içinde elli farklı bitkiden ve madenden miligramı miligramına, damlası damlasına ölçülerek hazırlanmış mucizevi şuruplar bulunuyordu. Biri seyyaha dese ki: "Bir fırtına koptu, rüzgâr kavanozları devirdi, dökülen maddeler tesadüfen birbirine karıştı ve bu şifa dolu ilaçlar kendi kendine oldu!" Seyyah hemen güler ve der ki: "Asla! Bir damlası fazla olsa zehir olacak bu hassas terazi, ancak sonsuz tıp bilgisi ve hikmet sahibi bir eczacının eseridir." İşte yeryüzündeki bir sineğin gözü, insanın kan dolaşımı ve topraktan çıkan meyveler o eczaneden trilyonlarca kat daha hassas ilahi birer şifa formülüdür.',
       transitionToTruth: 'Kâinattaki hiçbir varlık tesadüf rüzgârının oyuncağı olamaz. Hücremizdeki DNA zincirinden Güneş sisteminin milimetrik dengesine kadar her varlık, sonsuz ilim ve kudret sahibi Yüce Allah’ın varlığını ve birliğini haykırır. İnsan fıtratı da bu gerçeği onaylayacak manevi bir alıcıyla donatılmıştır.',
@@ -132,7 +132,7 @@ export const unit1Enrichment: Record<string, EnrichmentSection> = {
   '1.3': {
     title: 'Mümin Kimliği: Güven, Ahlak ve Hayata Değer Katan Duruş',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Kökü Sabit, Dalları Göğe Ulaşan Bereketli Hurma Ağacı',
       parableStory: 'Kavurucu bir çölün ortasında iki ağaç vardı. Birinci ağaç cılız bir ottu; kökü yüzeydeydi. En küçük rüzgârda sağa sola savrulur, tozu dumana katar, gölgesi de meyvesi de olmazdı. İkinci ağaç ise ulu bir hurma ağacıydı. Kökleri yerin metrelerce derinine inip billur su kaynaklarına kenetlenmişti. Dalları göğe yükseliyor, fırtınalar esse bile milim eğilmiyordu. Çölden geçen her yorgun yolcu onun gölgesinde serinler, tatlı meyvelerinden yer ve kuvvet bulurdu. İşte mümin, kökleri imanın derin hakikatlerine sımsıkı bağlı, dalları güzel ahlak ve salih amellerle insanlığa şifa dağıtan o ulu ağaçtır.',
       transitionToTruth: 'Mümin kimliği sadece bir isim veya nüfus cüzdanı kaydı değildir; kalpte kök salan imanın davranışlarda meyveye durmasıdır. Güvenilirlik, emanete riayet, cömertlik, mazlumun yanında olmak ve kimseye zararı dokunmamak müminin kimlik kartıdır.',
@@ -196,7 +196,7 @@ export const unit1Enrichment: Record<string, EnrichmentSection> = {
   '1.4': {
     title: 'Allah’ın Güzel İsimleri: el-Hâdî, es-Selâm, el-Vekîl',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Fırtınalı Okyanustaki Fener, Güvenli Liman ve Sarsılmaz Kaptan',
       parableStory: 'Zifiri karanlık bir gecede dev dalgalarla boğuşan bir gemi düşün. Gemide üç hayati unsur vardır: 1) Uzaklardan sisleri yarıp geçen devasa bir Işık Feneri (el-Hâdî): Kayalıkları gösterir, rotayı aydınlatır ve gemiyi batmaktan kurtarır. 2) Geminin sığındığı dalgasız, dingin, sakin Güvenli Liman (es-Selâm): Yolcuları korkulardan azat eder, kalplere huzur verir. 3) Bütün denizleri avucunun içi gibi bilen, dümenin başında dimdik duran Şefkatli ve Kudretli Kaptan (el-Vekîl): Yolcular O’na güvenip sırtlarını yasladıklarında fırtına ne kadar şiddetli olursa olsun huzur içinde uyuyabilirler.',
       transitionToTruth: 'Bu kâinat ve hayat bir denizdir; nefis ve imtihanlar fırtınalardır. Yüce Allah el-Hâdî ismiyle aklımıza ve kalbimize doğru yolu gösterir, hidayet nuru yakar. es-Selâm ismiyle bize dünyada ve cennette emniyet ve iç huzuru bağışlar. el-Vekîl ismiyle ise tevekkül edip dayandığımız en güçlü dayanak noktası olur.',

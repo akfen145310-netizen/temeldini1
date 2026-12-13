@@ -55,7 +55,7 @@ export interface HadithItem {
 
 export interface EnrichmentStory {
   parableTitle: string; // Temsili Hikaye / Analoji Başlığı
-  parableStory: string; // Risale-i Nur mantığıyla kurgulanmış temsili hikaye
+  parableStory: string; // Temsilden hakikate kurgulanmış temsilî hikâye
   transitionToTruth: string; // Temsilden Hakikate Geçiş
   tefekkurSteps: string[]; // Tefekkür basamakları
   quranSunnahConnection: string; // Ayet & Sünnet nuru
@@ -91,7 +91,7 @@ export interface ClassicExamQuestion {
 export interface EnrichmentSection {
   title: string;
   subtitle: string;
-  risaleStyleNarrative: EnrichmentStory;
+  temsilAnlatimi: EnrichmentStory;
   educatorGuide: EducatorParentGuide;
   conceptSummary: TopicGlossarySummary;
   classicExamQuestions: ClassicExamQuestion[];
@@ -104,7 +104,11 @@ export interface SubTopic {
   title: string;
   summary: string;
   keyConcepts: string[];
-  
+  /** İçeriği henüz hazırlanmamış (yalnız plandan üretilmiş) konu */
+  taslak?: boolean;
+  /** Öğretim programındaki öğrenme çıktısı kodu, örn. TDB.1.1.1 */
+  ciktiKodu?: string;
+
   // Bölüm 1: Keşif Yolculuğu - Konu Anlatımı
   section1: {
     leadIn: string; // Merak uyandırıcı giriş ("Hiç düşündün mü?")
@@ -175,6 +179,8 @@ export interface UserProfile {
   badges: string[];
   createdAt: string;
   updatedAt: string;
+  /** Ortaokul İslam 1 dışındaki kitapların puanları (kitap kimliğine göre) */
+  kitapPuanlari?: Record<string, { totalScore?: number; totalStars?: number; completedTopicsCount?: number }>;
 }
 
 export interface Classroom {
@@ -188,7 +194,9 @@ export interface Classroom {
 }
 
 export interface UserActivityRecord {
-  id: string; // composite: `${userId}_${subTopicId}`
+  id: string; // composite: `${userId}_${kitapId}_${subTopicId}` (nokta yerine tire)
+  /** Eski kayıtlarda yoktur (= oo-islam1) */
+  kitapId?: string;
   userId: string;
   classCode: string;
   subTopicId: string;

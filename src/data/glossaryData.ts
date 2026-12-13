@@ -1,6 +1,8 @@
 import { GlossaryTerm } from '../types';
+import { AKTIF_KITAP } from './kitaplar';
 
-export const glossaryTerms: GlossaryTerm[] = [
+// Şimdilik yalnız Ortaokul İslam 1 sözlüğü var; diğer kitapların sözlüğü içerik aşamasında eklenecek.
+export const glossaryTerms: GlossaryTerm[] = AKTIF_KITAP.id !== 'oo-islam1' ? [] : [
   {
     term: 'Adalet',
     definition: 'Hak ve hukuka uygunluk, hakkı gözetme; herkese kendine uygun düşeni ve kendi hakkı olanı verme.',

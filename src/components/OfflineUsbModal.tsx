@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { sound } from '../utils/audio';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import { AKTIF_KITAP, depoAnahtari } from '../data/kitaplar';
 
 interface OfflineUsbModalProps {
   isOpen: boolean;
@@ -51,12 +52,12 @@ export const OfflineUsbModal: React.FC<OfflineUsbModalProps> = ({
       const backupData = {
         app: '5-sinif-din-kesif-atolyesi',
         exportDate: new Date().toISOString(),
-        score: parseInt(localStorage.getItem('din_atolyesi_score') || '0', 10),
-        stars: parseInt(localStorage.getItem('din_atolyesi_stars') || '0', 10),
-        completedTopics: JSON.parse(localStorage.getItem('din_atolyesi_completed_topics') || '[]'),
-        topicScores: JSON.parse(localStorage.getItem('din_atolyesi_topic_scores') || '{}'),
-        activities: JSON.parse(localStorage.getItem('din_atolyesi_activities') || '{}'),
-        notes: JSON.parse(localStorage.getItem('din_atolyesi_notes') || '[]'),
+        score: parseInt(localStorage.getItem(depoAnahtari('score')) || '0', 10),
+        stars: parseInt(localStorage.getItem(depoAnahtari('stars')) || '0', 10),
+        completedTopics: JSON.parse(localStorage.getItem(depoAnahtari('completed_topics')) || '[]'),
+        topicScores: JSON.parse(localStorage.getItem(depoAnahtari('topic_scores')) || '{}'),
+        activities: JSON.parse(localStorage.getItem(depoAnahtari('activities')) || '{}'),
+        notes: JSON.parse(localStorage.getItem(depoAnahtari('notes')) || '[]'),
       };
 
       const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
@@ -88,22 +89,22 @@ export const OfflineUsbModal: React.FC<OfflineUsbModalProps> = ({
         const parsed = JSON.parse(event.target?.result as string);
         if (parsed.app === '5-sinif-din-kesif-atolyesi' || parsed.score !== undefined) {
           if (parsed.score !== undefined) {
-            localStorage.setItem('din_atolyesi_score', parsed.score.toString());
+            localStorage.setItem(depoAnahtari('score'), parsed.score.toString());
           }
           if (parsed.stars !== undefined) {
-            localStorage.setItem('din_atolyesi_stars', parsed.stars.toString());
+            localStorage.setItem(depoAnahtari('stars'), parsed.stars.toString());
           }
           if (parsed.completedTopics) {
-            localStorage.setItem('din_atolyesi_completed_topics', JSON.stringify(parsed.completedTopics));
+            localStorage.setItem(depoAnahtari('completed_topics'), JSON.stringify(parsed.completedTopics));
           }
           if (parsed.topicScores) {
-            localStorage.setItem('din_atolyesi_topic_scores', JSON.stringify(parsed.topicScores));
+            localStorage.setItem(depoAnahtari('topic_scores'), JSON.stringify(parsed.topicScores));
           }
           if (parsed.activities) {
-            localStorage.setItem('din_atolyesi_activities', JSON.stringify(parsed.activities));
+            localStorage.setItem(depoAnahtari('activities'), JSON.stringify(parsed.activities));
           }
           if (parsed.notes) {
-            localStorage.setItem('din_atolyesi_notes', JSON.stringify(parsed.notes));
+            localStorage.setItem(depoAnahtari('notes'), JSON.stringify(parsed.notes));
           }
 
           if (onRestoreData) {
@@ -136,9 +137,9 @@ export const OfflineUsbModal: React.FC<OfflineUsbModalProps> = ({
     sound.playClick();
     const batchContent = `@echo off
 chcp 65001 > nul
-title 5. Sınıf Din Keşif Atölyesi - Çevrimdışı Başlatıcı
+title Temel Dinî Bilgiler Keşif Atölyesi - Çevrimdışı Başlatıcı
 echo ========================================================
-echo   5. Sınıf Din Keşif Atölyesi Açılıyor...
+echo   Temel Dinî Bilgiler Keşif Atölyesi Açılıyor...
 echo   İnternet bağlantısına ihtiyaç duymadan çalışır.
 echo ========================================================
 start "" "%~dp0index.html"
@@ -159,7 +160,7 @@ exit
   const handleDownloadBashLauncher = () => {
     sound.playClick();
     const shContent = `#!/bin/bash
-# 5. Sınıf Din Keşif Atölyesi - Akıllı Tahta (Pardus/Linux) Başlatıcı
+# Temel Dinî Bilgiler Keşif Atölyesi - Akıllı Tahta (Pardus/Linux) Başlatıcı
 DIR="$( cd "$( dirname "\${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 xdg-open "$DIR/index.html" || sensible-browser "$DIR/index.html" || firefox "$DIR/index.html"
 `;

@@ -15,9 +15,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'pwa-192x192.png', 'pwa-512x512.png', 'apple-touch-icon.png'],
         manifest: {
           id: '/',
-          name: '5. Sınıf Din Keşif Atölyesi',
-          short_name: 'Din Atölyesi',
-          description: '5. Sınıf Din Kültürü ve Ahlak Bilgisi İnteraktif Keşif, Soru ve Telafi Atölyesi',
+          name: 'Temel Dinî Bilgiler Keşif Atölyesi',
+          short_name: 'TDB Atölyesi',
+          description: 'Temel Dinî Bilgiler (İslam 1-2) Ortaokul ve Lise İnteraktif Keşif, Soru ve Telafi Atölyesi',
           theme_color: '#0d9488',
           background_color: '#f8fafc',
           display: 'standalone',
@@ -46,6 +46,8 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          // Dört kitabın içeriği pakette olduğu için varsayılan 2 MB sınırı yetmiyor.
+          maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         },
         devOptions: {
           enabled: true,

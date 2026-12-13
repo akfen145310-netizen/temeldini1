@@ -1,6 +1,7 @@
 import { EsmaItem } from '../types';
+import { AKTIF_KITAP } from './kitaplar';
 
-export const esmaList: EsmaItem[] = [
+const esmaIslam1: EsmaItem[] = [
   // 1. Ünite
   {
     arabicName: 'الهادي',
@@ -105,3 +106,21 @@ export const esmaList: EsmaItem[] = [
     reflection: '"Allah güzeldir, güzelliği sever" hadisi gereğince sözlerimizi tatlı, yazımızı özenli, çevremizi temiz tutarak Cemîl ismine ayna oluruz.'
   }
 ];
+
+// Diğer kitaplarda esma listesi öğretim programından gelir; anlam ve şiirler içerik aşamasında eklenecek.
+function plandanEsma(): EsmaItem[] {
+  return AKTIF_KITAP.uniteler.flatMap((u) =>
+    u.ciktilar.flatMap((c) =>
+      (c.esma || []).map((ad) => ({
+        arabicName: '',
+        name: ad,
+        unit: u.no,
+        meaning: 'Anlamı hazırlanıyor.',
+        poem: '',
+        reflection: 'Bu ismin günlük hayattaki yansıması içerik aşamasında eklenecek.',
+      }))
+    )
+  );
+}
+
+export const esmaList: EsmaItem[] = AKTIF_KITAP.id === 'oo-islam1' ? esmaIslam1 : plandanEsma();

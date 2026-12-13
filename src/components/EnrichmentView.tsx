@@ -16,6 +16,7 @@ import {
   Award
 } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { AKTIF_KITAP } from '../data/kitaplar';
 
 interface EnrichmentViewProps {
   topic: SubTopic;
@@ -23,6 +24,8 @@ interface EnrichmentViewProps {
   enrichment: EnrichmentSection;
   onOpenNotebookWithPrompt?: (promptText: string) => void;
   onBackToTopicExplanation?: () => void;
+  /** 'zenginlestirme': temsil, rehber, özet. 'klasik': yalnız klasik sınav soruları (5. sekme). */
+  gorunum?: 'zenginlestirme' | 'klasik';
 }
 
 export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
@@ -31,8 +34,11 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
   enrichment,
   onOpenNotebookWithPrompt,
   onBackToTopicExplanation,
+  gorunum = 'zenginlestirme',
 }) => {
-  const [activeSubSection, setActiveSubSection] = useState<'all' | 'parable' | 'educator' | 'summary' | 'exam'>('all');
+  const [activeSubSection, setActiveSubSection] = useState<'all' | 'parable' | 'educator' | 'summary' | 'exam'>(
+    gorunum === 'klasik' ? 'exam' : 'all'
+  );
   const [revealedSolutions, setRevealedSolutions] = useState<Record<string, boolean>>({});
 
   const toggleSolution = (id: string) => {
@@ -48,6 +54,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
   return (
     <div className="space-y-6 print:space-y-4">
       {/* Header Banner */}
+      {gorunum !== 'klasik' && (
       <div className="bg-gradient-to-br from-teal-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-teal-700/50 print:bg-none print:text-black print:p-0 print:border-none">
         <div className="absolute top-0 right-0 -mt-10 -mr-10 w-60 h-60 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 space-y-3">
@@ -75,7 +82,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
             {enrichment.title}
           </h2>
           <p className="text-xs sm:text-sm text-teal-100/90 max-w-3xl leading-relaxed">
-            {enrichment.subtitle} - Risale-i Nur mantığıyla temsilden hakikate anlatımlar, pedagojik rehberlik, kavram tanımları ve MEB uyumlu klasik yazılı soruları.
+            {enrichment.subtitle} - Temsilden hakikate anlatımlar, pedagojik rehberlik, kavram tanımları ve MEB uyumlu klasik yazılı soruları.
           </p>
 
           {/* Quick Sub-Section Filter Pills (Hidden on print) */}
@@ -132,25 +139,13 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
             >
               3. Tanımlar & Özet
             </button>
-            <button
-              onClick={() => {
-                sound.playClick();
-                setActiveSubSection('exam');
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeSubSection === 'exam'
-                  ? 'bg-teal-400 text-slate-950 shadow-md'
-                  : 'bg-teal-950/80 text-teal-200 hover:bg-teal-900 border border-teal-700/50'
-              }`}
-            >
-              4. Klasik Sınav Soruları
-            </button>
           </div>
         </div>
       </div>
+      )}
 
-      {/* 1. RISALE-I NUR MANTIĞIYLA TEMSİLDEN HAKİKATE */}
-      {(activeSubSection === 'all' || activeSubSection === 'parable') && (
+      {/* 1. TEMSİLDEN HAKİKATE */}
+      {gorunum !== 'klasik' && (activeSubSection === 'all' || activeSubSection === 'parable') && (
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-6">
           <div className="flex items-center gap-3 text-teal-800">
             <div className="w-10 h-10 rounded-2xl bg-teal-100 flex items-center justify-center text-teal-700">
@@ -158,10 +153,10 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
             </div>
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 block">
-                Risale-i Nur Metoduyla Anlatım
+                Temsille Tefekkür
               </span>
               <h3 className="text-base sm:text-lg font-black text-slate-900">
-                Temsilî Hikâyeden Hakikate: {enrichment.risaleStyleNarrative.parableTitle}
+                Temsilî Hikâyeden Hakikate: {enrichment.temsilAnlatimi.parableTitle}
               </h3>
             </div>
           </div>
@@ -173,7 +168,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
               <span>Temsilî Olay / Hikâye</span>
             </div>
             <p className="text-slate-800 text-sm sm:text-base leading-relaxed">
-              {enrichment.risaleStyleNarrative.parableStory}
+              {enrichment.temsilAnlatimi.parableStory}
             </p>
           </div>
 
@@ -184,7 +179,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
               <span>Temsilden Hakikate Geçiş (Hakikat Açıklaması)</span>
             </div>
             <p className="text-slate-800 text-sm sm:text-base leading-relaxed font-medium">
-              {enrichment.risaleStyleNarrative.transitionToTruth}
+              {enrichment.temsilAnlatimi.transitionToTruth}
             </p>
           </div>
 
@@ -195,7 +190,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
               <span>Adım Adım Tefekkür Zinciri:</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {enrichment.risaleStyleNarrative.tefekkurSteps.map((step, idx) => (
+              {enrichment.temsilAnlatimi.tefekkurSteps.map((step, idx) => (
                 <div
                   key={idx}
                   className="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 text-xs sm:text-sm text-slate-800 flex items-start gap-3"
@@ -217,7 +212,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
                 Ayet ve Hadis Nuru:
               </span>
               <p className="text-xs sm:text-sm text-emerald-100 italic leading-relaxed">
-                {enrichment.risaleStyleNarrative.quranSunnahConnection}
+                {enrichment.temsilAnlatimi.quranSunnahConnection}
               </p>
             </div>
           </div>
@@ -369,7 +364,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
       )}
 
       {/* 4. KLASİK SINAVDA ÇIKABİLECEK SORULAR VE MODEL ÇÖZÜMLER */}
-      {(activeSubSection === 'all' || activeSubSection === 'exam') && (
+      {gorunum === 'klasik' && (
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-xs space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-violet-800">
@@ -378,7 +373,7 @@ export const EnrichmentView: React.FC<EnrichmentViewProps> = ({
               </div>
               <div>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-violet-700 block">
-                  MEB DKAB 6. Sınıf Yazılı Hazırlığı
+                  {AKTIF_KITAP.kisaAd} · Yazılı Hazırlığı
                 </span>
                 <h3 className="text-base sm:text-lg font-black text-slate-900">
                   Klasik Yazılı Sınavda Çıkabilecek Sorular & Model Cevaplar

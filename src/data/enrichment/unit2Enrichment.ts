@@ -4,7 +4,7 @@ export const unit2Enrichment: Record<string, EnrichmentSection> = {
   '2.1': {
     title: 'Allah’a Yaklaşmanın Yolu: İbadet ve Kulluk Şuuru',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Görkemli Ziyafet Köşkü ve Teşekkür Protokolü',
       parableStory: 'Çok zengin, kerim ve şefkatli bir hükümdar, göz kamaştırıcı bir saray inşa etti. Sarayın her salonunu altın tepsilerde sunulan çeşit çeşit lezzetlerle, billur çeşmelerle ve mis kokulu güllerle donattı. Sonra şehrin insanlarını bu saraya davet etti. İnsanlar saraya girip tıka basa yediler, içtiler. İçlerinden kaba bir grup dedi ki: "Bu saray rastgele buradaydı, bu yemekler de tesadüfen önümüze geldi!" Bir teşekkür dahi etmeden sofraları dağıtıp gittiler. Akıllı ve asil olan diğer misafirler ise düşündüler: "Bize bir fincan kahve ikram edene kırk yıl teşekkür ederken, bu muazzam sarayı ve sayısız ikramı önümüze seren Padişah’a nasıl teşekkür etmeyiz?" dediler. Saray protokolüne göre en güzel elbiselerini giyip Padişah’ın huzuruna hürmetle çıktılar, eğilip secde ederek teşekkürlerini ve sadakatlerini sundular.',
       transitionToTruth: 'Bu kâinat o muhteşem ziyafet sarayıdır; Güneş lambası, yeryüzü sofrası, bulutlar ise su taşıyan sürahilerdir. Bize can, akıl, sağlık ve binbir çeşit rızık veren Yüce Allah bizden ne altın ister ne de para. O’nun istediği; nimetleri yerken "Bismillah" demek, nimetin lezzetini alırken tefekkür etmek ve nimetin sonunda "Elhamdülillah" diyerek namazla, oruçla O’na teşekkür etmektir. İbadet, insanın kâinat sofrasının Sahibine sunduğu en asil şükürdür.',
@@ -68,7 +68,7 @@ export const unit2Enrichment: Record<string, EnrichmentSection> = {
   '2.2': {
     title: 'İbadetin Temel İlkeleri: İman, Niyet, İhlas ve Sünnete Uygunluk',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Dört Ayaklı Sağlam Masa ve Şeffaf Kristal Vazo',
       parableStory: 'Bir saray mimarı, üzerinde paha biçilmez bir kristal vazoyu taşımak üzere bir masa tasarladı. Bu masanın dört sağlam ayağı vardı: 1. Ayak (İman): Masanın üzerine kurulduğu sağlam mermer zemin. Zemin bataklık olsa masa duramazdı. 2. Ayak (Niyet): Masanın gövdesini ve yönünü belirleyen usta tasarım. 3. Ayak (İhlas): Masanın içindeki saf, paslanmaz altın malzeme; gösteriş boyası değil, hakiki saf maden. 4. Ayak (Sünnete Uygunluk): Masanın mimari ölçüsü; ne bir santim eksik ne bir santim fazla. Eğer bu dört ayaktan biri kırılsa veya ölçüsü bozulsa, üzerindeki kristal vazo yere düşüp paramparça olurdu.',
       transitionToTruth: 'İşte bir kulun yaptığı ibadetlerin Allah katında kabul görmesi ve cennet meyvesine dönüşmesi bu dört sütuna bağlıdır: İmansız amel temelsizdir; niyetsiz amel şuursuzdur; ihlassız (gösteriş için yapılan) amel zehirlidir; sünnete uymayan amel ise kabul kapısından geri çevrilir.',
@@ -132,7 +132,7 @@ export const unit2Enrichment: Record<string, EnrichmentSection> = {
   '2.3': {
     title: 'Hükümlerine Göre İbadetler: Farz, Vacip, Sünnet, Müstehap ve Mekruh',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Bir Şehrin Trafik Kanunları ve Hizmet Basamakları',
       parableStory: 'Büyük ve güvenli bir şehir düşün. Bu şehirde dört kademeli kurallar nizamı vardır: 1. Kırmızı Işık ve Emniyet Kemeri (Farz): Şehrin hayati kuralıdır; uymayan hem kendi canını hem şehri tehlikeye atar. İhmal edilemez. 2. Şerit Takibi ve Hız Limiti (Vacip): Şehrin düzenini koruyan çok güçlü kurallardır; terk eden büyük ceza alır. 3. Şehir Aydınlatmaları ve Yol Ağaçlandırması (Sünnet): Şehri kuran önderin bizzat uyguladığı ve şehre nezaket katan güzelliklerdir; uygulayan büyük ödül alır. 4. Yayalara Yol Verme Nezaketi (Müstehap): Şehirlilere fazladan sevap ve saygınlık kazandıran zarif davranışlardır. Bir de yere çöp atmak veya trafiği aksatmak gibi çirkin bulunan durumlar (Mekruh) vardır.',
       transitionToTruth: 'İslam dini hayatı bu hikmetli basamaklarla inşa eder. Farzlar din binasının ana taşıyıcı kolonlarıdır; vacipler duvarları, sünnetler çatısı ve pencereleri, müstehaplar ise evin içindeki zarif süslemelerdir. Kolonsuz bina duramaz; ama çatısız ve pencereli ev de yaşanmaz olur. Her hükmün dinde yeri ve değeri ayrıdır.',
@@ -197,7 +197,7 @@ export const unit2Enrichment: Record<string, EnrichmentSection> = {
   '2.4': {
     title: 'Allah’ın Güzel İsimleri: er-Rakîb, eş-Şekûr, el-Hamîd',
     subtitle: 'Veli & Öğretmen Derinlemesine Anlatım Rehberi ve Sınav Hazırlığı',
-    risaleStyleNarrative: {
+    temsilAnlatimi: {
       parableTitle: 'Gözetleme Kulesi, Cömert Kral ve Her Odada Çalan Şükür Melodisi',
       parableStory: 'Bir padişahın üç harika dairesi vardı: 1. Daire (er-Rakîb): En yüksek kuledeki keskin dürbünlü gözetleme makamı. Şehrin en karanlık sokağındaki karıncanın hareketini bile görür, kimsesiz bir yetimin gözyaşını anında fark ederdi. 2. Daire (eş-Şekûr): Şehrin hazine dairesi. Bir fakir kralın bahçesinden kuru bir çöpü temizlese, kral ona bir kese dolusu altın ve sarayda köşk verirdi. Yapılan en ufak hizmeti binlerle ödüllendirirdi. 3. Daire (el-Hamîd): Bütün sarayın duvarlarından yankılanan büyüleyici bir teşekkür korosu. Şehirdeki herkes kralın adaletini, cömertliğini ve güzelliğini sevgiyle över ve O’na minnet duyardı.',
       transitionToTruth: 'Bu kâinat o saraydır. er-Rakîb olan Allah, her an her zerreyi görüp gözetir; gizli niyetlerimiz O’na ayandır. eş-Şekûr olan Allah, küçücük bir sadakamıza, bir yudum su ikramımıza ebedi cenneti bahşeder; hiçbir iyiliği karşılıksız bırakmaz. el-Hamîd olan Allah ise, kâinattaki bütün nimetlerin asıl sahibi olduğu için her türlü hamde ve övgüye layık yegâne Ma’buddur.',

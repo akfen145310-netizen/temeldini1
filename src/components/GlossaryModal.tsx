@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { glossaryTerms } from '../data/glossaryData';
+import { AKTIF_KITAP } from '../data/kitaplar';
 import { GlossaryTerm } from '../types';
 import { Search, X, BookOpen, Tag } from 'lucide-react';
 import { sound } from '../utils/audio';
@@ -46,7 +47,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
                 Dinî Kavramlar Sözlüğü
               </h2>
               <p className="text-xs text-slate-600">
-                5. Sınıf Ders Kitabı (s. 162-165) Temel Sözlük Listesi
+                {AKTIF_KITAP.kisaAd} · temel kavramlar ({glossaryTerms.length})
               </p>
             </div>
           </div>

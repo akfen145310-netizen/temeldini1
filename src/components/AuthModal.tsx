@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, LogIn, LogOut, CheckCircle2, School, User, Hash, KeyRound, Sparkles, AlertCircle, Shield } from 'lucide-react';
 import { signInWithPopup, signOut, User as FirebaseUser } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { AKTIF_KITAP } from '../data/kitaplar';
 import { auth, googleProvider, db, handleFirestoreError, OperationType } from '../services/firebase';
 import { UserProfile, Classroom } from '../types';
 import { sound } from '../utils/audio';
@@ -101,7 +102,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           teacherId: currentUser.uid,
           teacherName: name.trim(),
           school: school.trim() || 'Merkez Ortaokulu',
-          className: className.trim() || '5. Sınıflar',
+          className: className.trim() || AKTIF_KITAP.kisaAd,
           studentCount: 0,
           createdAt: now,
         };
@@ -121,7 +122,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             teacherId: 'teacher-system',
             teacherName: 'Din Kültürü Öğretmeni',
             school: school.trim() || 'Ortaokul',
-            className: className.trim() || '5. Sınıf',
+            className: className.trim() || AKTIF_KITAP.kisaAd,
             studentCount: 1,
             createdAt: now,
           });
@@ -447,7 +448,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-2">
                 <Shield className="w-3.5 h-3.5 text-emerald-600" />
-                <span>MEB 5. Sınıf Din Keşif Atölyesi Güvenli Oturum</span>
+                <span>Temel Dinî Bilgiler Keşif Atölyesi Güvenli Oturum</span>
               </div>
             </div>
           )}

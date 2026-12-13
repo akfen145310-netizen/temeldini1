@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, BookmarkCheck, Save, Trash2, CheckCircle2 } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { depoAnahtari } from '../data/kitaplar';
 
 interface StudentNotebookModalProps {
   isOpen: boolean;
@@ -32,7 +33,7 @@ export const StudentNotebookModal: React.FC<StudentNotebookModalProps> = ({
   }, [initialPrompt]);
 
   useEffect(() => {
-    const saved = localStorage.getItem('din_atolyesi_student_notes');
+    const saved = localStorage.getItem(depoAnahtari('student_notes'));
     if (saved) {
       try {
         setNotes(JSON.parse(saved));
@@ -62,7 +63,7 @@ export const StudentNotebookModal: React.FC<StudentNotebookModalProps> = ({
 
     const updated = [newEntry, ...notes];
     setNotes(updated);
-    localStorage.setItem('din_atolyesi_student_notes', JSON.stringify(updated));
+    localStorage.setItem(depoAnahtari('student_notes'), JSON.stringify(updated));
     setCurrentText('');
     setCurrentPrompt('');
     setShowSavedMsg(true);
@@ -73,7 +74,7 @@ export const StudentNotebookModal: React.FC<StudentNotebookModalProps> = ({
     sound.playClick();
     const updated = notes.filter((n) => n.id !== id);
     setNotes(updated);
-    localStorage.setItem('din_atolyesi_student_notes', JSON.stringify(updated));
+    localStorage.setItem(depoAnahtari('student_notes'), JSON.stringify(updated));
   };
 
   return (
