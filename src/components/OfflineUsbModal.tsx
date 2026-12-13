@@ -17,6 +17,7 @@ import {
   Info
 } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { uyari } from '../utils/uyari';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { AKTIF_KITAP, depoAnahtari } from '../data/kitaplar';
 
@@ -123,10 +124,10 @@ export const OfflineUsbModal: React.FC<OfflineUsbModalProps> = ({
             window.location.reload();
           }, 1500);
         } else {
-          alert('Geçersiz dosya formatı. Lütfen geçerli bir Din Atölyesi yedek dosyası seçin.');
+          uyari('Geçersiz dosya formatı. Lütfen geçerli bir Din Atölyesi yedek dosyası seçin.');
         }
       } catch (err) {
-        alert('Yedek dosyası okunurken hata oluştu.');
+        uyari('Yedek dosyası okunurken hata oluştu.');
       }
     };
     reader.readAsText(file);

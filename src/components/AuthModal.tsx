@@ -6,6 +6,7 @@ import { AKTIF_KITAP } from '../data/kitaplar';
 import { auth, googleProvider, db, handleFirestoreError, OperationType } from '../services/firebase';
 import { UserProfile, Classroom } from '../types';
 import { sound } from '../utils/audio';
+import { hesabimiSil } from '../services/hesapSil';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -13,6 +14,7 @@ interface AuthModalProps {
   currentUser: FirebaseUser | null;
   userProfile: UserProfile | null;
   onProfileUpdated: (profile: UserProfile | null) => void;
+  onOpenPrivacy: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
@@ -21,7 +23,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   currentUser,
   userProfile,
   onProfileUpdated,
+  onOpenPrivacy,
 }) => {
+  const [duzenleme, setDuzenleme] = useState(false);
+  const [silOnayi, setSilOnayi] = useState(false);
+  const [onay, setOnay] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,6 +44,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   );
 
   if (!isOpen) return null;
+
+  const formAcik = Boolean(currentUser) && (!userProfile || duzenleme);
+  const kapat = () => {
+    setDuzenleme(false);
+    setSilOnayi(false);
+    setError(null);
+    onClose();
+  };
+
+  const handleDeleteAccount = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      await hesabimiSil();
+      // Bu cihazdaki puan ve çalışma kayıtları da silinir.
+      localStorage.clear();
+      window.location.reload();
+    } catch (err) {
+      console.error('Delete account error:', err);
+      setError('Hesap silinemedi. Google penceresinde aynı hesabı seçtiğinden emin olup tekrar dene.');
+      setLoading(false);
+    }
+  };
 
   const handleGoogleSignIn = async () => {
     setLoading(true);
@@ -87,6 +116,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       return;
     }
 
+    if (!userProfile && !onay) {
+      setError('Kaydolmak için gizlilik metnini okuyup onay kutusunu işaretle.');
+      setLoading(false);
+      return;
+    }
+
     if (!name.trim()) {
       setError('Lütfen ad ve soyadınızı giriniz.');
       setLoading(false);
@@ -128,20 +163,24 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           }
         }
       }
+      // Bilgi güncellerken puan, rozet ve diğer kitapların puanları korunur.
+      const eskiKayit = await getDoc(doc(db, 'users', currentUser.uid));
+      const eski = eskiKayit.exists() ? (eskiKayit.data() as UserProfile) : null;
       const newProfile: UserProfile = {
+        ...(eski || {}),
         userId: currentUser.uid,
         name: name.trim(),
         email: currentUser.email || '',
         role,
         school: school.trim() || 'Ortaokul',
         className: className.trim() || '5-A',
-        studentNumber: studentNumber.trim() || '101',
+        studentNumber: studentNumber.trim(),
         classCode: targetClassCode,
-        totalScore: userProfile?.totalScore || 0,
-        totalStars: userProfile?.totalStars || 0,
-        completedTopicsCount: userProfile?.completedTopicsCount || 0,
-        badges: userProfile?.badges || ['first_step'],
-        createdAt: userProfile?.createdAt || now,
+        totalScore: eski?.totalScore || 0,
+        totalStars: eski?.totalStars || 0,
+        completedTopicsCount: eski?.completedTopicsCount || 0,
+        badges: eski?.badges || ['first_step'],
+        createdAt: eski?.createdAt || now,
         updatedAt: now,
       };
 
@@ -154,7 +193,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
       onProfileUpdated(newProfile);
       sound.playFanfare();
-      onClose();
+      kapat();
     } catch (err) {
       console.error('Save profile error:', err);
       setError('Kayıt oluşturulurken bir hata meydana geldi.');
@@ -172,11 +211,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-slate-200 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 text-white relative">
           <button
-            onClick={onClose}
+            onClick={kapat}
+            aria-label="Kapat"
             id="auth-modal-close-btn"
             className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all cursor-pointer"
           >
@@ -186,10 +226,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             <School className="w-6 h-6 text-emerald-100" />
           </div>
           <h2 className="text-xl font-bold">
-            {currentUser && userProfile
+            {formAcik
+              ? duzenleme ? 'Bilgilerimi Güncelle' : 'Sınıfına ve Atölyeye Kayıt Ol'
+              : currentUser
               ? 'Öğrenci / Öğretmen Profili'
-              : currentUser && !userProfile
-              ? 'Sınıfına ve Atölyeye Kayıt Ol'
               : 'Google ile Giriş Yap'}
           </h2>
           <p className="text-emerald-100 text-xs mt-1">
@@ -209,7 +249,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           {/* STATE 1: Already signed in and profile complete */}
-          {currentUser && userProfile && (
+          {currentUser && userProfile && !duzenleme && (
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex items-center gap-3">
                 <div className="w-12 h-12 rounded-full bg-emerald-600 text-white font-bold text-lg flex items-center justify-center shrink-0">
@@ -229,7 +269,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                   <span className="text-slate-500 block mb-0.5">Sınıf & Okul No</span>
-                  <span className="font-bold text-slate-800">{userProfile.className} | No: {userProfile.studentNumber}</span>
+                  <span className="font-bold text-slate-800">{userProfile.className}{userProfile.studentNumber ? ` | No: ${userProfile.studentNumber}` : ''}</span>
                 </div>
                 <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
                   <span className="text-slate-500 block mb-0.5">Katılım Kodu</span>
@@ -250,9 +290,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setName(userProfile.name);
                     setSchool(userProfile.school);
                     setClassName(userProfile.className);
-                    setStudentNumber(userProfile.studentNumber);
+                    setStudentNumber(userProfile.studentNumber || '');
                     setClassCode(userProfile.classCode);
-                    onProfileUpdated(null); // Temporarily shows edit form with current user
+                    setRole(userProfile.role === 'teacher' ? 'teacher' : 'student');
+                    if (userProfile.role === 'teacher') setTeacherCreatedCode(userProfile.classCode);
+                    setDuzenleme(true);
                   }}
                   className="text-xs text-emerald-700 font-semibold hover:underline cursor-pointer"
                 >
@@ -267,11 +309,34 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   <span>Çıkış Yap</span>
                 </button>
               </div>
+
+              <div className="text-xs text-center space-y-2">
+                <button type="button" onClick={onOpenPrivacy} className="text-slate-600 underline cursor-pointer">
+                  Gizlilik ve verilerim
+                </button>
+                {!silOnayi ? (
+                  <button type="button" onClick={() => setSilOnayi(true)} className="block mx-auto text-rose-700 underline cursor-pointer">
+                    Hesabımı ve verilerimi sil
+                  </button>
+                ) : (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-2">
+                    <p>Profilin, puanların ve çalışma kayıtların kalıcı olarak silinir. Geri alınamaz. Devam edersen Google hesabınla bir kez daha doğrulama istenir.</p>
+                    <div className="flex justify-center gap-2">
+                      <button type="button" disabled={loading} onClick={() => setSilOnayi(false)} className="px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold cursor-pointer">
+                        Vazgeç
+                      </button>
+                      <button type="button" disabled={loading} onClick={handleDeleteAccount} className="px-3 py-2 rounded-lg bg-rose-600 text-white font-bold cursor-pointer">
+                        {loading ? 'Siliniyor…' : 'Evet, kalıcı olarak sil'}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 
           {/* STATE 2: Signed in with Google, but needs registration details */}
-          {currentUser && !userProfile && (
+          {formAcik && (
             <form onSubmit={handleRegisterProfile} className="space-y-3.5">
               <div className="flex rounded-xl bg-slate-100 p-1 mb-2">
                 <button
@@ -327,13 +392,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Okul Numarası
+                    Okul No <span className="font-normal text-slate-500">(isteğe bağlı)</span>
                   </label>
                   <div className="relative">
                     <Hash className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                     <input
                       type="text"
-                      required
                       value={studentNumber}
                       onChange={(e) => setStudentNumber(e.target.value)}
                       placeholder="Örn: 428"
@@ -387,6 +451,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 </p>
               </div>
 
+              {!duzenleme && (
+                <label className="flex items-start gap-2 text-xs text-slate-600">
+                  <input type="checkbox" checked={onay} onChange={(e) => setOnay(e.target.checked)} className="mt-0.5 w-4 h-4 shrink-0" />
+                  <span>
+                    <button type="button" onClick={onOpenPrivacy} className="underline font-semibold text-emerald-700 cursor-pointer">Gizlilik metnini</button> okudum.
+                    18 yaşından küçüksem velimin izniyle kaydoluyorum.
+                  </span>
+                </label>
+              )}
+
               <button
                 type="submit"
                 disabled={loading}
@@ -398,7 +472,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 ) : (
                   <>
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>Kaydı Tamamla ve Sınıfa Katıl</span>
+                    <span>{duzenleme ? 'Değişiklikleri Kaydet' : 'Kaydı Tamamla ve Sınıfa Katıl'}</span>
                   </>
                 )}
               </button>
@@ -447,7 +521,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
               <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 pt-2">
                 <Shield className="w-3.5 h-3.5 text-emerald-600" />
-                <span>Temel Dinî Bilgiler Keşif Atölyesi Güvenli Oturum</span>
+                <button type="button" onClick={onOpenPrivacy} className="underline cursor-pointer">Gizlilik ve verilerin nasıl tutulur?</button>
               </div>
             </div>
           )}

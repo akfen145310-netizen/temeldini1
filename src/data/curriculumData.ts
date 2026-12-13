@@ -1,11 +1,11 @@
-import { Unit, SubTopic } from '../types';
-import { unit1 } from './units/unit1';
-import { unit2 } from './units/unit2';
-import { unit3 } from './units/unit3';
-import { unit4 } from './units/unit4';
-import { allEnrichmentData } from './enrichment';
-import { extraContentByTopicId } from './extraDialoguesAndTf';
+import { Unit, SubTopic, EnrichmentSection } from '../types';
 import { AKTIF_KITAP, Kitap, UnitePlani, OgrenmeCiktisi } from './kitaplar';
+
+// İçerik dosyaları yalnız gerektiğinde indirilir (bkz. icerikYukle).
+let extraContentByTopicId: typeof import('./extraDialoguesAndTf').extraContentByTopicId = {};
+let allEnrichmentData: Record<string, EnrichmentSection> = {};
+let ekDosyalari: Record<string, KonuEki> = {};
+let konuDosyalari: Record<string, Partial<SubTopic>> = {};
 
 function hydrateTopic(topic: SubTopic): SubTopic {
   const extra = extraContentByTopicId[topic.id];
@@ -99,7 +99,7 @@ function taslakUnite(k: Kitap, u: UnitePlani): Unit {
 
 // Ortaokul İslam 1 için ders kitabıyla karşılaştırmada eksik çıkan bilgi, ayet ve hadisler.
 type KonuEki = Pick<SubTopic['section1'], 'mainExplanation' | 'verses' | 'hadiths'>;
-const ekDosyalari = import.meta.glob<KonuEki>('./ek-oo-islam1/*.json', { eager: true, import: 'default' });
+const ekYukleyicileri = import.meta.glob<KonuEki>('./ek-oo-islam1/*.json', { import: 'default' });
 
 function ekle(topic: SubTopic): SubTopic {
   const ek = ekDosyalari[`./ek-oo-islam1/${topic.number}.json`];
@@ -116,9 +116,9 @@ function ekle(topic: SubTopic): SubTopic {
   };
 }
 
-function kitapUniteleri(k: Kitap): Unit[] {
+function kitapUniteleri(k: Kitap, hazirUniteler: Unit[]): Unit[] {
   if (k.id === 'oo-islam1') {
-    return [unit1, unit2, unit3, unit4].map((u) => ({
+    return hazirUniteler.map((u) => ({
       ...u,
       subTopics: u.subTopics.map((t, i) => ({
         ...ekle(hydrateTopic(t)),
@@ -134,7 +134,35 @@ function kitapUniteleri(k: Kitap): Unit[] {
 }
 
 /** Denetlenmiş konu dosyaları (scripts/denetle.mjs ile kontrol edilir). */
-const konuDosyalari = import.meta.glob<Partial<SubTopic>>('./books/*/*.json', { eager: true, import: 'default' });
+const konuYukleyicileri = import.meta.glob<Partial<SubTopic>>('./books/*/*.json', { import: 'default' });
+
+async function hepsiniYukle<T>(yukleyiciler: Record<string, () => Promise<T>>, onek: string) {
+  const girdiler = Object.entries(yukleyiciler).filter(([yol]) => yol.startsWith(onek));
+  return Object.fromEntries(await Promise.all(girdiler.map(async ([yol, yukle]) => [yol, await yukle()] as const)));
+}
+
+/** Seçili kitabın içeriğini indirir. Uygulama çizilmeden önce bir kez çağrılır (main.tsx). */
+export async function icerikYukle(): Promise<void> {
+  let hazirUniteler: Unit[] = [];
+  if (AKTIF_KITAP.id === 'oo-islam1') {
+    const [u1, u2, u3, u4, zengin, ek, ekler] = await Promise.all([
+      import('./units/unit1'),
+      import('./units/unit2'),
+      import('./units/unit3'),
+      import('./units/unit4'),
+      import('./enrichment'),
+      import('./extraDialoguesAndTf'),
+      hepsiniYukle(ekYukleyicileri, './ek-oo-islam1/'),
+    ]);
+    hazirUniteler = [u1.unit1, u2.unit2, u3.unit3, u4.unit4];
+    allEnrichmentData = zengin.allEnrichmentData;
+    extraContentByTopicId = ek.extraContentByTopicId;
+    ekDosyalari = ekler;
+  } else {
+    konuDosyalari = await hepsiniYukle(konuYukleyicileri, `./books/${AKTIF_KITAP.id}/`);
+  }
+  allUnits = kitapUniteleri(AKTIF_KITAP, hazirUniteler);
+}
 
 function icerikBagla(k: Kitap, iskelet: SubTopic): SubTopic {
   const icerik = konuDosyalari[`./books/${k.id}/${iskelet.id}.json`];
@@ -144,7 +172,7 @@ function icerikBagla(k: Kitap, iskelet: SubTopic): SubTopic {
   return { ...iskelet, ...icerik, id, unitId, number, ciktiKodu, taslak: false };
 }
 
-export const allUnits: Unit[] = kitapUniteleri(AKTIF_KITAP);
+export let allUnits: Unit[] = [];
 
 export function getAllSubTopics(): SubTopic[] {
   return allUnits.flatMap((u) => u.subTopics);

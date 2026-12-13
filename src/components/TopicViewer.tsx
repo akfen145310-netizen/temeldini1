@@ -22,6 +22,7 @@ import {
   Award
 } from 'lucide-react';
 import { sound } from '../utils/audio';
+import { uyari } from '../utils/uyari';
 import confetti from 'canvas-confetti';
 
 type Sekme = 'section1' | 'enrichment' | 'section2' | 'section3' | 'section4' | 'classic';
@@ -126,12 +127,12 @@ export const TopicViewer: React.FC<TopicViewerProps> = ({
   const submitTest = () => {
     // Testi hazırlanmamış (taslak) konuda 0/0 "tam doğru" sayılıp puan verilmesin.
     if (topic.section4.questions.length === 0) {
-      alert('Bu konunun testi henüz hazırlanmadı.');
+      uyari('Bu konunun testi henüz hazırlanmadı.');
       return;
     }
     const answeredCount = Object.keys(mcAnswers).length;
     if (answeredCount < topic.section4.questions.length) {
-      alert('Lütfen tüm soruları işaretleyiniz.');
+      uyari('Lütfen tüm soruları işaretleyiniz.');
       return;
     }
 

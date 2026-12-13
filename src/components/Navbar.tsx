@@ -13,6 +13,7 @@ import {
   UserCheck,
   LogIn,
   HardDrive,
+  ShieldCheck,
   Menu,
   X
 } from 'lucide-react';
@@ -37,6 +38,7 @@ interface NavbarProps {
   onOpenLeaderboard: () => void;
   onOpenTeacherDashboard: () => void;
   onOpenOfflineUsb: () => void;
+  onOpenPrivacy: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -55,6 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenLeaderboard,
   onOpenTeacherDashboard,
   onOpenOfflineUsb,
+  onOpenPrivacy,
 }) => {
   const [menuAcik, setMenuAcik] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -250,6 +253,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button type="button" onClick={sec(onToggleSound)} id="nav-sound-toggle-btn" className={`${oge} flex`}>
                   {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-rose-500" />}
                   {soundEnabled ? 'Sesleri Kapat' : 'Sesleri Aç'}
+                </button>
+                <button type="button" onClick={sec(onOpenPrivacy)} className={`${oge} flex`}>
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" /> Gizlilik
                 </button>
                 {/* PWA Install Button (Masaüstü/Tahta Kurulumu) */}
                 <div className="flex flex-col empty:hidden pt-1">

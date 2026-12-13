@@ -52,7 +52,7 @@ service cloud.firestore {
       allow update: if isOwner(userId) && request.resource.data.userId == userId
         && (request.resource.data.classCode == resource.data.classCode
             || joinable(request.resource.data.classCode));
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // Sınıf sıralaması: e-posta ve okul adı taşımayan ayrı kayıt; yalnız aynı sınıftakiler görür.
@@ -65,7 +65,7 @@ service cloud.firestore {
              'totalScore', 'totalStars', 'completedTopicsCount', 'badges', 'updatedAt'])
         && request.resource.data.userId == userId
         && request.resource.data.classCode == myClassCode();
-      allow delete: if false;
+      allow delete: if isOwner(userId);
     }
 
     // Classrooms: sınıfı yalnız sahibi olan öğretmen değiştirebilir; başkasının kodu ele geçirilemez.
@@ -87,7 +87,7 @@ service cloud.firestore {
         && request.resource.data.userId == request.auth.uid;
       allow update: if isSignedIn() && resource.data.userId == request.auth.uid
         && request.resource.data.userId == request.auth.uid;
-      allow delete: if false;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
     }
   }
 }

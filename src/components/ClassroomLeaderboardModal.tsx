@@ -38,80 +38,9 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
           });
         }
 
-        // If list is empty or current user is the only one, add realistic sample classmates for rich classroom experience
-        if (list.length <= 1) {
-          const sampleClassmates: UserProfile[] = [
-            {
-              userId: 'sample-1',
-              name: 'Elif Sare Demir',
-              email: 'elifsare@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '112',
-              classCode: classCode,
-              totalScore: 540,
-              totalStars: 42,
-              completedTopicsCount: 12,
-              badges: ['first_step', 'speed_thinker', 'champions_cup', 'reflection_explorer'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            },
-            {
-              userId: 'sample-2',
-              name: 'Yusuf Kerem Aksoy',
-              email: 'yusufkerem@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '245',
-              classCode: classCode,
-              totalScore: 490,
-              totalStars: 38,
-              completedTopicsCount: 10,
-              badges: ['first_step', 'speed_thinker', 'remedy_master'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            },
-            {
-              userId: 'sample-3',
-              name: 'Zeynep Zehra Çelik',
-              email: 'zeynepzehra@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '318',
-              classCode: classCode,
-              totalScore: 410,
-              totalStars: 32,
-              completedTopicsCount: 8,
-              badges: ['first_step', 'speed_thinker'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            },
-            {
-              userId: 'sample-4',
-              name: 'Muhammed Ali Koç',
-              email: 'mali@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '404',
-              classCode: classCode,
-              totalScore: 360,
-              totalStars: 28,
-              completedTopicsCount: 7,
-              badges: ['first_step'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            }
-          ];
-
-          // Merge current user if not already in list
-          if (currentUserProfile && !list.some((u) => u.userId === currentUserProfile.userId)) {
-            list.push(currentUserProfile);
-          }
-          list.push(...sampleClassmates);
+        // Kendi kaydı henüz sıralamaya yazılmadıysa listeye eklenir.
+        if (currentUserProfile && classCode !== 'DKA-5A' && !list.some((u) => u.userId === currentUserProfile.userId)) {
+          list.push(currentUserProfile);
         }
 
         // Sort by totalScore descending
@@ -144,7 +73,7 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
           >
             <X className="w-5 h-5" />
           </button>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
                 <Trophy className="w-6 h-6 text-amber-300" />
@@ -192,6 +121,16 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
         <div className="flex-1 overflow-y-auto p-6">
           {activeTab === 'leaderboard' ? (
             <div className="space-y-6">
+              {students.length === 0 && (
+                <p className="text-sm text-slate-600 text-center bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                  {loading
+                    ? 'Yükleniyor…'
+                    : currentClassCode === 'DKA-5A'
+                      ? 'Bireysel kullanımda (DKA-5A) sınıf sıralaması yoktur. Öğretmeninin verdiği kodla kaydolursan sınıfın burada görünür.'
+                      : 'Sıralamayı görmek için giriş yapıp sınıfına kaydol.'}
+                </p>
+              )}
+
               {/* Podium for Top 3 */}
               {students.length >= 3 && (
                 <div className="grid grid-cols-3 gap-3 items-end pt-2 pb-4">
@@ -240,7 +179,7 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
                     <div>
                       <span className="font-bold text-slate-900 block">{currentUserProfile.name} (Sen)</span>
                       <span className="text-emerald-700">
-                        {myRank >= 0 ? `Sınıfta ${myRank + 1}. sıradasın` : 'Sınıfa katıldın'}
+                        {myRank >= 0 ? `Sınıfta ${myRank + 1}. sıradasın` : currentClassCode === 'DKA-5A' ? 'Bireysel çalışıyorsun' : 'Sınıfa katıldın'}
                       </span>
                     </div>
                   </div>
@@ -256,7 +195,7 @@ export const ClassroomLeaderboardModal: React.FC<ClassroomLeaderboardModalProps>
               )}
 
               {/* Roster Table */}
-              <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+              <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-xs">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                     <tr>

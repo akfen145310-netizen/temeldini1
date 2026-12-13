@@ -4,6 +4,7 @@ import { collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { UserProfile } from '../types';
 import { sound } from '../utils/audio';
+import { allUnits, getAllSubTopics } from '../data/curriculumData';
 
 interface TeacherDashboardModalProps {
   isOpen: boolean;
@@ -21,6 +22,7 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
   const [loading, setLoading] = useState(false);
 
   const activeClassCode = currentUserProfile?.classCode || 'DKA-5A';
+  const konuSayisi = getAllSubTopics().length;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -33,66 +35,9 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
         const snap = await getDocs(q);
         const list: UserProfile[] = [];
         snap.forEach((doc) => {
-          list.push(doc.data() as UserProfile);
+          const kayit = doc.data() as UserProfile;
+          if (kayit.role !== 'teacher') list.push(kayit);
         });
-
-        // Ensure sample classmates if only 1 user exists
-        if (list.length <= 1) {
-          const sampleList: UserProfile[] = [
-            {
-              userId: 'sample-1',
-              name: 'Elif Sare Demir',
-              email: 'elifsare@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '112',
-              classCode: activeClassCode,
-              totalScore: 540,
-              totalStars: 42,
-              completedTopicsCount: 12,
-              badges: ['first_step', 'speed_thinker', 'champions_cup', 'reflection_explorer'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            },
-            {
-              userId: 'sample-2',
-              name: 'Yusuf Kerem Aksoy',
-              email: 'yusufkerem@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '245',
-              classCode: activeClassCode,
-              totalScore: 490,
-              totalStars: 38,
-              completedTopicsCount: 10,
-              badges: ['first_step', 'speed_thinker', 'remedy_master'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            },
-            {
-              userId: 'sample-3',
-              name: 'Zeynep Zehra Çelik',
-              email: 'zeynepzehra@okul.k12.tr',
-              role: 'student',
-              school: currentUserProfile?.school || 'Merkez Ortaokulu',
-              className: currentUserProfile?.className || '5-A',
-              studentNumber: '318',
-              classCode: activeClassCode,
-              totalScore: 410,
-              totalStars: 32,
-              completedTopicsCount: 8,
-              badges: ['first_step', 'speed_thinker'],
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            }
-          ];
-          if (currentUserProfile && !list.some((u) => u.userId === currentUserProfile.userId)) {
-            list.push(currentUserProfile);
-          }
-          list.push(...sampleList);
-        }
 
         list.sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
         setStudents(list);
@@ -187,7 +132,7 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
             </div>
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
               <span className="text-slate-500 text-xs font-semibold block mb-1">Müfredat Kapsamı</span>
-              <span className="text-2xl font-black text-teal-700">4 Ünite</span>
+              <span className="text-2xl font-black text-teal-700">{allUnits.length} Ünite</span>
             </div>
           </div>
 
@@ -201,7 +146,12 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
               <span className="text-xs text-slate-500">Puan Sırasına Göre</span>
             </div>
 
-            <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+            <div className="border border-slate-200 rounded-2xl overflow-x-auto shadow-xs">
+              {students.length === 0 && (
+                <p className="p-4 text-sm text-slate-600 text-center">
+                  {loading ? 'Yükleniyor…' : 'Henüz bu koda kayıtlı öğrenci yok. Kodu öğrencilerinle paylaş.'}
+                </p>
+              )}
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
                   <tr>
@@ -221,7 +171,7 @@ export const TeacherDashboardModal: React.FC<TeacherDashboardModalProps> = ({
                       <td className="py-3 px-4 text-slate-500">{student.studentNumber || '-'}</td>
                       <td className="py-3 px-4">
                         <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 font-semibold border border-teal-100">
-                          {student.completedTopicsCount || 0} / 16 Konu
+                          {student.completedTopicsCount || 0} / {konuSayisi} Konu
                         </span>
                       </td>
                       <td className="py-3 px-4">

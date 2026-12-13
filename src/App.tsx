@@ -23,6 +23,8 @@ import { ClassroomLeaderboardModal } from './components/ClassroomLeaderboardModa
 import { TeacherDashboardModal } from './components/TeacherDashboardModal';
 import { OfflineUsbModal } from './components/OfflineUsbModal';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { Uyari } from './components/Uyari';
+import { GizlilikModal } from './components/GizlilikModal';
 import { sound } from './utils/audio';
 import { UserProfile, UserActivityRecord } from './types';
 import { auth, db, handleFirestoreError, OperationType } from './services/firebase';
@@ -79,6 +81,7 @@ export default function App() {
   const [isNotebookOpen, setIsNotebookOpen] = useState<boolean>(false);
   const [isOfflineUsbOpen, setIsOfflineUsbOpen] = useState<boolean>(false);
   const [notebookPrompt, setNotebookPrompt] = useState<string>('');
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState<boolean>(false);
 
   // Unlocked badge toast notification
   const [newBadgeToast, setNewBadgeToast] = useState<{ title: string; icon: string } | null>(null);
@@ -427,6 +430,7 @@ export default function App() {
         onOpenLeaderboard={() => setIsLeaderboardOpen(true)}
         onOpenTeacherDashboard={() => setIsTeacherDashboardOpen(true)}
         onOpenOfflineUsb={() => setIsOfflineUsbOpen(true)}
+        onOpenPrivacy={() => setIsPrivacyOpen(true)}
       />
 
       {/* Mobile Subheader to toggle units drawer */}
@@ -498,6 +502,7 @@ export default function App() {
         currentUser={currentUser}
         userProfile={userProfile}
         onProfileUpdated={(p) => setUserProfile(p)}
+        onOpenPrivacy={() => setIsPrivacyOpen(true)}
       />
 
       <RemedyModal
@@ -546,7 +551,10 @@ export default function App() {
         }}
       />
 
+      <GizlilikModal isOpen={isPrivacyOpen} onClose={() => setIsPrivacyOpen(false)} />
+
       <OfflineIndicator />
+      <Uyari />
     </div>
   );
 }
