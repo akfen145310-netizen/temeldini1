@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 import { Download, MonitorCheck, Sparkles, X } from 'lucide-react';
 import { sound } from '../utils/audio';
@@ -25,7 +26,7 @@ export const PWAInstallButton: React.FC = () => {
         title="Uygulama Olarak Bilgisayara / Akıllı Tahtaya Yükle"
       >
         <MonitorCheck className="w-3.5 h-3.5" />
-        <span className="hidden sm:inline">Uygulama Olarak Yükle</span>
+        <span>Uygulama Olarak Yükle</span>
       </button>
     );
   }
@@ -42,11 +43,11 @@ export const PWAInstallButton: React.FC = () => {
           className="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition cursor-pointer"
         >
           <Download className="w-3.5 h-3.5 text-slate-600" />
-          <span className="hidden sm:inline">iOS'a Ekle</span>
+          <span>iOS'a Ekle</span>
         </button>
 
-        {showIOSGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
+        {showIOSGuide && createPortal(
+          <div onPointerDown={(e) => e.nativeEvent.stopPropagation()} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
             <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-slate-200">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
@@ -72,7 +73,8 @@ export const PWAInstallButton: React.FC = () => {
                 Anladım
               </button>
             </div>
-          </div>
+          </div>,
+          document.body
         )}
       </>
     );
